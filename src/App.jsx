@@ -153,7 +153,7 @@ const styles = {
     width: '100%',
     background: '#fff',
     height: '100vh',
-    overflowY: 'scroll',
+    overflowY: 'auto',
     display: 'flex',
     flexDirection: 'column',
   },
