@@ -30,8 +30,11 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
       {/* Expanded content */}
       {open && (
         <div style={styles.body} className="accordion-body-enter">
-          <p style={styles.subQuestion}>{question.subQuestion}</p>
-          <p style={styles.answer}>{question.answer}</p>
+          {question.subQuestion ? <p style={styles.subQuestion}>{question.subQuestion}</p> : null}
+          {question.answer.includes('<')
+            ? <div className="accordion-answer-html" style={styles.answer} dangerouslySetInnerHTML={{ __html: question.answer }} />
+            : <p style={{ ...styles.answer, whiteSpace: 'pre-line' }}>{question.answer}</p>
+          }
           <button style={styles.chatBtn} onClick={() => onChatClick && onChatClick()}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M14 8c0 3.314-2.686 6-6 6a5.97 5.97 0 0 1-3.071-.844L2 14l.844-2.929A5.97 5.97 0 0 1 2 8c0-3.314 2.686-6 6-6s6 2.686 6 6Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>

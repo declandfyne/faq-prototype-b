@@ -30,7 +30,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     'When are you restocking?',
     'I have a question about a product',
     'How do I find my size?',
-    'How do I earn points?',
+    'Redeeming Points',
     '🇺🇸 USA',
     '🇨🇦 Canada',
     '🇪🇺 Europe',
