@@ -65,8 +65,8 @@ export default function App() {
           <section style={styles.ctas}>
             <button style={styles.btnPrimary} onClick={() => window.open('https://swap-os.com/', '_blank')}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M2 8a6 6 0 1 0 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                <path d="M2 4.5V8h3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M1 4h9a4 4 0 0 1 0 8H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M4 7L1 4l3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
               MAKE A RETURN
             </button>
@@ -195,7 +195,7 @@ const styles = {
     background: '#000',
     border: '1px solid #2a2929',
     borderRadius: 80,
-    height: 32,
+    height: 40,
     width: '100%',
     color: '#fff',
     fontFamily: 'Raleway, sans-serif',
@@ -212,7 +212,7 @@ const styles = {
     background: '#fff',
     border: '1px solid #2a2929',
     borderRadius: 80,
-    height: 32,
+    height: 40,
     width: '100%',
     color: '#000',
     fontFamily: 'Raleway, sans-serif',
