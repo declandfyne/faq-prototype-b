@@ -145,14 +145,14 @@ export default function App() {
 
 const styles = {
   page: {
-    height: '100vh',
+    position: 'fixed',
+    inset: 0,
     background: '#fff',
-    display: 'flex',
   },
   mobileFrame: {
-    width: '100%',
+    position: 'absolute',
+    inset: 0,
     background: '#fff',
-    height: '100vh',
     overflowY: 'auto',
     display: 'flex',
     flexDirection: 'column',
