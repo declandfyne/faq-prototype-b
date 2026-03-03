@@ -145,23 +145,17 @@ export default function App() {
 
 const styles = {
   page: {
-    minHeight: '100vh',
-    background: '#f5f5f5',
+    height: '100vh',
+    background: '#fff',
     display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-    padding: '24px 0',
   },
   mobileFrame: {
     width: '100%',
-    maxWidth: 471,
-    minWidth: 320,
     background: '#fff',
-    height: 852,
+    height: '100vh',
     overflowY: 'scroll',
     display: 'flex',
     flexDirection: 'column',
-    flexShrink: 0,
   },
   main: {
     flex: 1,
