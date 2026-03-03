@@ -298,11 +298,14 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           {showAgentPicker && (
             <div style={styles.agentSection} className="faq-section-enter">
               <div style={styles.greetingBanner}>
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="11" cy="7.5" r="3.5" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5"/>
+                  <path d="M4 19c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5" strokeLinecap="round"/>
+                </svg>
                 <p style={styles.greetingText}>
                   Hey {form.firstName.trim() || 'there'}, let's sort out your issue!
                 </p>
               </div>
-              <p style={styles.agentHeading}>Your previous agent</p>
               <p style={styles.agentSub}>
                 We found <strong>{previousAgent}</strong> handled your last case. Who would you like to speak with?
               </p>
@@ -548,7 +551,11 @@ const styles = {
   greetingBanner: {
     background: '#000',
     borderRadius: 8,
-    padding: '14px 16px',
+    padding: '16px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 8,
   },
   greetingText: {
     fontFamily: 'Raleway, sans-serif',
@@ -556,6 +563,7 @@ const styles = {
     fontSize: 14,
     color: '#fff',
     lineHeight: 1.4,
+    textAlign: 'center',
   },
   agentSection: {
     display: 'flex',
