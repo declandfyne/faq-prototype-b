@@ -7,6 +7,24 @@ function getAgentForOrder(orderNumber) {
   return AGENTS[sum % AGENTS.length]
 }
 
+function validateField(name, value, showOrderNumber) {
+  switch (name) {
+    case 'firstName':
+      return value.trim() === '' ? 'First name is required' : ''
+    case 'email':
+      if (value.trim() === '') return 'Email is required'
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : 'Please enter a valid email address'
+    case 'orderNumber':
+      if (!showOrderNumber) return ''
+      if (value.trim() === '') return 'Order number is required'
+      return value.trim().length !== 11 ? 'Order number must be exactly 11 characters' : ''
+    case 'question':
+      return value.trim() === '' ? 'Please enter your question' : ''
+    default:
+      return ''
+  }
+}
+
 export default function ContactForm({ category, prefill, questions = [], highlighted }) {
   const [form, setForm] = useState({
     firstName: '',
@@ -16,7 +34,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     subject: '',
     question: '',
   })
-  const [agentPreference, setAgentPreference] = useState(null) // 'specific' | 'any'
+  const [touched, setTouched] = useState({})
+  const [agentPreference, setAgentPreference] = useState(null)
   const [showModal, setShowModal] = useState(false)
 
   useEffect(() => {
@@ -25,26 +44,9 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     }
   }, [prefill])
 
-  // Reset agent preference when order number changes
   useEffect(() => {
     setAgentPreference(null)
   }, [form.orderNumber])
-
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault()
-    if (!isFormValid) return
-    setShowModal(true)
-  }
-
-  function handleModalClose() {
-    setShowModal(false)
-    setForm({ firstName: '', lastName: '', email: '', orderNumber: '', subject: '', question: '' })
-    setAgentPreference(null)
-  }
 
   const NO_ORDER_SUBJECTS = [
     'When are you restocking?',
@@ -60,22 +62,66 @@ export default function ContactForm({ category, prefill, questions = [], highlig
   const showAgentPicker = showOrderNumber && form.orderNumber.trim().length >= 4
   const previousAgent = showAgentPicker ? getAgentForOrder(form.orderNumber.trim()) : null
 
+  const errors = {
+    firstName: validateField('firstName', form.firstName, showOrderNumber),
+    email: validateField('email', form.email, showOrderNumber),
+    orderNumber: validateField('orderNumber', form.orderNumber, showOrderNumber),
+    question: validateField('question', form.question, showOrderNumber),
+  }
+
   const isFormValid =
     form.subject.trim() !== '' &&
+    !errors.firstName &&
+    !errors.email &&
+    !errors.orderNumber &&
+    !errors.question &&
     form.firstName.trim() !== '' &&
     form.email.trim() !== '' &&
     form.question.trim() !== '' &&
-    (!showOrderNumber || form.orderNumber.trim() !== '') &&
+    (!showOrderNumber || form.orderNumber.trim().length === 11) &&
     (!showAgentPicker || agentPreference !== null)
+
+  function handleChange(e) {
+    setForm({ ...form, [e.target.name]: e.target.value })
+  }
+
+  function handleBlur(e) {
+    setTouched((prev) => ({ ...prev, [e.target.name]: true }))
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault()
+    if (!isFormValid) {
+      setTouched({ firstName: true, email: true, orderNumber: true, question: true })
+      return
+    }
+    setShowModal(true)
+  }
+
+  function handleModalClose() {
+    setShowModal(false)
+    setForm({ firstName: '', lastName: '', email: '', orderNumber: '', subject: '', question: '' })
+    setTouched({})
+    setAgentPreference(null)
+  }
 
   const title = category ? category.faqTitle : 'Need to contact us?'
   const subtitle = category
     ? `Get in touch and we'll sort out your ${category.label.toLowerCase()} query. We'll get back to you ASAP.`
     : "Get in touch and we'll sort you out. We'll get back to you ASAP."
 
+  function fieldStyle(name) {
+    const hasError = touched[name] && errors[name]
+    return { ...styles.input, borderColor: hasError ? '#e53e3e' : '#d7d7d7' }
+  }
+
+  function textareaStyle(name) {
+    const hasError = touched[name] && errors[name]
+    return { ...styles.textarea, borderColor: hasError ? '#e53e3e' : '#d7d7d7' }
+  }
+
   return (
     <>
-      {/* Confirmation modal */}
       {showModal && (
         <div style={styles.modalBackdrop} onClick={handleModalClose}>
           <div style={styles.modalCard} onClick={(e) => e.stopPropagation()}>
@@ -102,7 +148,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           <p style={styles.subtitle}>{subtitle}</p>
         </div>
 
-        <form onSubmit={handleSubmit} style={styles.form}>
+        <form onSubmit={handleSubmit} style={styles.form} noValidate>
+
           {/* Subject */}
           <div style={styles.field}>
             <label style={styles.label}>
@@ -112,7 +159,6 @@ export default function ContactForm({ category, prefill, questions = [], highlig
               name="subject"
               value={form.subject}
               onChange={handleChange}
-              required
               style={styles.select}
             >
               <option value="" disabled>Select a subject</option>
@@ -132,10 +178,13 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 name="firstName"
                 value={form.firstName}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="Hannah"
-                required
-                style={styles.input}
+                style={fieldStyle('firstName')}
               />
+              {touched.firstName && errors.firstName && (
+                <p style={styles.errorMsg}>{errors.firstName}</p>
+              )}
             </div>
             <div style={styles.fieldHalf}>
               <label style={styles.label}>Last Name</label>
@@ -159,10 +208,13 @@ export default function ContactForm({ category, prefill, questions = [], highlig
               type="email"
               value={form.email}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="hp@example.com"
-              required
-              style={styles.input}
+              style={fieldStyle('email')}
             />
+            {touched.email && errors.email && (
+              <p style={styles.errorMsg}>{errors.email}</p>
+            )}
           </div>
 
           {/* Order Number */}
@@ -170,19 +222,29 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             <div style={styles.field}>
               <label style={styles.label}>
                 What is your order number?<span style={styles.required}>*</span>
+                <span style={styles.hint}> — 11 digits</span>
               </label>
               <input
                 name="orderNumber"
                 value={form.orderNumber}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="12345678910"
-                required
-                style={styles.input}
+                maxLength={11}
+                style={fieldStyle('orderNumber')}
               />
+              {touched.orderNumber && errors.orderNumber ? (
+                <p style={styles.errorMsg}>{errors.orderNumber}</p>
+              ) : form.orderNumber.trim().length > 0 && (
+                <p style={styles.charCount}>
+                  {form.orderNumber.trim().length}/11 characters
+                  {form.orderNumber.trim().length === 11 && ' ✓'}
+                </p>
+              )}
             </div>
           )}
 
-          {/* Agent picker — shown once order number is long enough */}
+          {/* Agent picker */}
           {showAgentPicker && (
             <div style={styles.agentSection} className="faq-section-enter">
               <p style={styles.agentHeading}>Your previous agent</p>
@@ -190,7 +252,6 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 We found <strong>{previousAgent}</strong> handled your last case. Who would you like to speak with?
               </p>
               <div style={styles.agentOptions}>
-                {/* Specific agent */}
                 <button
                   type="button"
                   onClick={() => setAgentPreference('specific')}
@@ -216,12 +277,11 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                       <path d="M5 3v2l1.5 1" stroke={agentPreference === 'specific' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.4)'} strokeWidth="1" strokeLinecap="round"/>
                     </svg>
                     <p style={{ ...styles.agentWait, color: agentPreference === 'specific' ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)' }}>
-                      ~15 min
+                      Response time ~15 min
                     </p>
                   </div>
                 </button>
 
-                {/* Any agent */}
                 <button
                   type="button"
                   onClick={() => setAgentPreference('any')}
@@ -248,7 +308,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                       <path d="M5 3v2l1.5 1" stroke={agentPreference === 'any' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.4)'} strokeWidth="1" strokeLinecap="round"/>
                     </svg>
                     <p style={{ ...styles.agentWait, color: agentPreference === 'any' ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)' }}>
-                      ~2 min
+                      Response time ~2 min
                     </p>
                   </div>
                 </button>
@@ -258,20 +318,22 @@ export default function ContactForm({ category, prefill, questions = [], highlig
 
           {/* Question */}
           <div style={styles.field}>
-            <label style={styles.label}>What is your question?*</label>
+            <label style={styles.label}>What is your question?<span style={styles.required}>*</span></label>
             <textarea
               name="question"
               value={form.question}
               onChange={handleChange}
+              onBlur={handleBlur}
               placeholder="I need help with something"
-              required
-              style={styles.textarea}
+              style={textareaStyle('question')}
             />
+            {touched.question && errors.question && (
+              <p style={styles.errorMsg}>{errors.question}</p>
+            )}
           </div>
 
           <button
             type="submit"
-            disabled={!isFormValid}
             style={{
               ...styles.submitBtn,
               background: isFormValid ? '#000' : '#e8e8e8',
@@ -327,19 +389,18 @@ const styles = {
     display: 'flex',
     justifyContent: 'space-between',
     gap: 14,
-    height: 60,
-    alignItems: 'center',
+    alignItems: 'flex-start',
   },
   field: {
     display: 'flex',
     flexDirection: 'column',
-    gap: 12,
+    gap: 8,
   },
   fieldHalf: {
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
-    gap: 12,
+    gap: 8,
   },
   label: {
     fontFamily: 'Raleway, sans-serif',
@@ -349,8 +410,26 @@ const styles = {
     color: '#000',
     lineHeight: 1.5,
   },
+  hint: {
+    fontWeight: 400,
+    color: 'rgba(0,0,0,0.45)',
+  },
   required: {
     color: 'red',
+  },
+  errorMsg: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 10,
+    color: '#e53e3e',
+    lineHeight: 1.4,
+  },
+  charCount: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 10,
+    color: 'rgba(0,0,0,0.45)',
+    lineHeight: 1.4,
   },
   input: {
     border: '1px solid #d7d7d7',
@@ -365,6 +444,7 @@ const styles = {
     background: '#fff',
     width: '100%',
     outline: 'none',
+    transition: 'border-color 0.15s',
   },
   select: {
     border: '1px solid #d7d7d7',
@@ -400,6 +480,7 @@ const styles = {
     width: '100%',
     resize: 'vertical',
     outline: 'none',
+    transition: 'border-color 0.15s',
   },
   agentSection: {
     display: 'flex',
