@@ -49,6 +49,16 @@ input, textarea, select {
   }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
 @keyframes formPulse {
   0%   { box-shadow: 0 0 0 0px rgba(0,0,0,0.15); }
   40%  { box-shadow: 0 0 0 6px rgba(0,0,0,0.08); }

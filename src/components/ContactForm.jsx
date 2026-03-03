@@ -1,5 +1,12 @@
 import { useState, useEffect } from 'react'
 
+const AGENTS = ['Scott', 'Emma', 'James', 'Sophie', 'Liam']
+
+function getAgentForOrder(orderNumber) {
+  const sum = orderNumber.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
+  return AGENTS[sum % AGENTS.length]
+}
+
 export default function ContactForm({ category, prefill, questions = [], highlighted }) {
   const [form, setForm] = useState({
     firstName: '',
@@ -9,7 +16,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     subject: '',
     question: '',
   })
-  const [submitted, setSubmitted] = useState(false)
+  const [agentPreference, setAgentPreference] = useState(null) // 'specific' | 'any'
+  const [showModal, setShowModal] = useState(false)
 
   useEffect(() => {
     if (prefill?.subject) {
@@ -17,13 +25,25 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     }
   }, [prefill])
 
+  // Reset agent preference when order number changes
+  useEffect(() => {
+    setAgentPreference(null)
+  }, [form.orderNumber])
+
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
   function handleSubmit(e) {
     e.preventDefault()
-    setSubmitted(true)
+    if (!isFormValid) return
+    setShowModal(true)
+  }
+
+  function handleModalClose() {
+    setShowModal(false)
+    setForm({ firstName: '', lastName: '', email: '', orderNumber: '', subject: '', question: '' })
+    setAgentPreference(null)
   }
 
   const NO_ORDER_SUBJECTS = [
@@ -37,134 +57,237 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     'All Other Regions',
   ]
   const showOrderNumber = !NO_ORDER_SUBJECTS.includes(form.subject)
+  const showAgentPicker = showOrderNumber && form.orderNumber.trim().length >= 4
+  const previousAgent = showAgentPicker ? getAgentForOrder(form.orderNumber.trim()) : null
+
+  const isFormValid =
+    form.subject.trim() !== '' &&
+    form.firstName.trim() !== '' &&
+    form.email.trim() !== '' &&
+    form.question.trim() !== '' &&
+    (!showOrderNumber || form.orderNumber.trim() !== '') &&
+    (!showAgentPicker || agentPreference !== null)
 
   const title = category ? category.faqTitle : 'Need to contact us?'
   const subtitle = category
     ? `Get in touch and we'll sort out your ${category.label.toLowerCase()} query. We'll get back to you ASAP.`
     : "Get in touch and we'll sort you out. We'll get back to you ASAP."
 
-  if (submitted) {
-    return (
-      <div style={styles.wrap}>
-        <div style={styles.successWrap}>
-          <p style={styles.title}>Message sent!</p>
-          <p style={styles.subtitle}>We'll get back to you as soon as possible.</p>
-          <button style={styles.submitBtn} onClick={() => setSubmitted(false)}>
-            Send another
-          </button>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div style={styles.wrap} className={highlighted ? 'form-pulse' : ''}>
-      <div style={styles.heading}>
-        <p style={styles.title}>{title}</p>
-        <p style={styles.subtitle}>{subtitle}</p>
-      </div>
-
-      <form onSubmit={handleSubmit} style={styles.form}>
-        {/* Subject */}
-        <div style={styles.field}>
-          <label style={styles.label}>
-            What do you need help with?<span style={styles.required}>*</span>
-          </label>
-          <select
-            name="subject"
-            value={form.subject}
-            onChange={handleChange}
-            required
-            style={styles.select}
-          >
-            <option value="" disabled>Select a subject</option>
-            {questions.map((q) => (
-              <option key={q.id} value={q.title}>{q.title}</option>
-            ))}
-          </select>
-        </div>
-
-        {/* First + Last Name */}
-        <div style={styles.row}>
-          <div style={styles.fieldHalf}>
-            <label style={styles.label}>
-              First Name<span style={styles.required}>*</span>
-            </label>
-            <input
-              name="firstName"
-              value={form.firstName}
-              onChange={handleChange}
-              placeholder="Hannah"
-              required
-              style={styles.input}
-            />
-          </div>
-          <div style={styles.fieldHalf}>
-            <label style={styles.label}>Last Name</label>
-            <input
-              name="lastName"
-              value={form.lastName}
-              onChange={handleChange}
-              placeholder="Pearson"
-              style={styles.input}
-            />
+    <>
+      {/* Confirmation modal */}
+      {showModal && (
+        <div style={styles.modalBackdrop} onClick={handleModalClose}>
+          <div style={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+            <div style={styles.modalIcon}>
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#000"/>
+                <path d="M9 16.5l5 5 9-9" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <p style={styles.modalTitle}>Message sent!</p>
+            <p style={styles.modalSubtitle}>
+              {agentPreference === 'specific' && previousAgent
+                ? `We've passed your message to ${previousAgent}. They'll be in touch soon.`
+                : "Thanks for reaching out. We'll get back to you as soon as possible."}
+            </p>
+            <button style={styles.modalBtn} onClick={handleModalClose}>Done</button>
           </div>
         </div>
+      )}
 
-        {/* Email */}
-        <div style={styles.field}>
-          <label style={styles.label}>
-            Email<span style={styles.required}>*</span>
-          </label>
-          <input
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="hp@example.com"
-            required
-            style={styles.input}
-          />
+      <div style={styles.wrap} className={highlighted ? 'form-pulse' : ''}>
+        <div style={styles.heading}>
+          <p style={styles.title}>{title}</p>
+          <p style={styles.subtitle}>{subtitle}</p>
         </div>
 
-        {/* Order Number — hidden for subjects that don't need it */}
-        {showOrderNumber && (
+        <form onSubmit={handleSubmit} style={styles.form}>
+          {/* Subject */}
           <div style={styles.field}>
             <label style={styles.label}>
-              What is your order number?<span style={styles.required}>*</span>
+              What do you need help with?<span style={styles.required}>*</span>
+            </label>
+            <select
+              name="subject"
+              value={form.subject}
+              onChange={handleChange}
+              required
+              style={styles.select}
+            >
+              <option value="" disabled>Select a subject</option>
+              {questions.map((q) => (
+                <option key={q.id} value={q.title}>{q.title}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* First + Last Name */}
+          <div style={styles.row}>
+            <div style={styles.fieldHalf}>
+              <label style={styles.label}>
+                First Name<span style={styles.required}>*</span>
+              </label>
+              <input
+                name="firstName"
+                value={form.firstName}
+                onChange={handleChange}
+                placeholder="Hannah"
+                required
+                style={styles.input}
+              />
+            </div>
+            <div style={styles.fieldHalf}>
+              <label style={styles.label}>Last Name</label>
+              <input
+                name="lastName"
+                value={form.lastName}
+                onChange={handleChange}
+                placeholder="Pearson"
+                style={styles.input}
+              />
+            </div>
+          </div>
+
+          {/* Email */}
+          <div style={styles.field}>
+            <label style={styles.label}>
+              Email<span style={styles.required}>*</span>
             </label>
             <input
-              name="orderNumber"
-              value={form.orderNumber}
+              name="email"
+              type="email"
+              value={form.email}
               onChange={handleChange}
-              placeholder="12345678910"
+              placeholder="hp@example.com"
               required
               style={styles.input}
             />
           </div>
-        )}
 
-        {/* Question */}
-        <div style={styles.field}>
-          <label style={styles.label}>What is your question?*</label>
-          <textarea
-            name="question"
-            value={form.question}
-            onChange={handleChange}
-            placeholder="I need help with something"
-            required
-            style={styles.textarea}
-          />
-        </div>
+          {/* Order Number */}
+          {showOrderNumber && (
+            <div style={styles.field}>
+              <label style={styles.label}>
+                What is your order number?<span style={styles.required}>*</span>
+              </label>
+              <input
+                name="orderNumber"
+                value={form.orderNumber}
+                onChange={handleChange}
+                placeholder="12345678910"
+                required
+                style={styles.input}
+              />
+            </div>
+          )}
 
-        <button type="submit" style={styles.submitBtn}>
-          Submit
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </button>
-      </form>
-    </div>
+          {/* Agent picker — shown once order number is long enough */}
+          {showAgentPicker && (
+            <div style={styles.agentSection} className="faq-section-enter">
+              <p style={styles.agentHeading}>Your previous agent</p>
+              <p style={styles.agentSub}>
+                We found <strong>{previousAgent}</strong> handled your last case. Who would you like to speak with?
+              </p>
+              <div style={styles.agentOptions}>
+                {/* Specific agent */}
+                <button
+                  type="button"
+                  onClick={() => setAgentPreference('specific')}
+                  style={{
+                    ...styles.agentCard,
+                    borderColor: agentPreference === 'specific' ? '#000' : '#e2e2e2',
+                    background: agentPreference === 'specific' ? '#000' : '#fff',
+                  }}
+                >
+                  <div style={{
+                    ...styles.agentAvatar,
+                    background: agentPreference === 'specific' ? '#fff' : '#000',
+                    color: agentPreference === 'specific' ? '#000' : '#fff',
+                  }}>
+                    {previousAgent[0]}
+                  </div>
+                  <p style={{ ...styles.agentCardName, color: agentPreference === 'specific' ? '#fff' : '#000' }}>
+                    {previousAgent}
+                  </p>
+                  <div style={styles.agentWaitRow}>
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="5" cy="5" r="4" stroke={agentPreference === 'specific' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.4)'} strokeWidth="1"/>
+                      <path d="M5 3v2l1.5 1" stroke={agentPreference === 'specific' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.4)'} strokeWidth="1" strokeLinecap="round"/>
+                    </svg>
+                    <p style={{ ...styles.agentWait, color: agentPreference === 'specific' ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)' }}>
+                      ~15 min
+                    </p>
+                  </div>
+                </button>
+
+                {/* Any agent */}
+                <button
+                  type="button"
+                  onClick={() => setAgentPreference('any')}
+                  style={{
+                    ...styles.agentCard,
+                    borderColor: agentPreference === 'any' ? '#000' : '#e2e2e2',
+                    background: agentPreference === 'any' ? '#000' : '#fff',
+                  }}
+                >
+                  <div style={{
+                    ...styles.agentAvatar,
+                    background: agentPreference === 'any' ? '#fff' : '#f0f0f0',
+                    color: agentPreference === 'any' ? '#000' : '#555',
+                    fontSize: 14,
+                  }}>
+                    ?
+                  </div>
+                  <p style={{ ...styles.agentCardName, color: agentPreference === 'any' ? '#fff' : '#000' }}>
+                    Any agent
+                  </p>
+                  <div style={styles.agentWaitRow}>
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="5" cy="5" r="4" stroke={agentPreference === 'any' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.4)'} strokeWidth="1"/>
+                      <path d="M5 3v2l1.5 1" stroke={agentPreference === 'any' ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.4)'} strokeWidth="1" strokeLinecap="round"/>
+                    </svg>
+                    <p style={{ ...styles.agentWait, color: agentPreference === 'any' ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.45)' }}>
+                      ~2 min
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Question */}
+          <div style={styles.field}>
+            <label style={styles.label}>What is your question?*</label>
+            <textarea
+              name="question"
+              value={form.question}
+              onChange={handleChange}
+              placeholder="I need help with something"
+              required
+              style={styles.textarea}
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={!isFormValid}
+            style={{
+              ...styles.submitBtn,
+              background: isFormValid ? '#000' : '#e8e8e8',
+              color: isFormValid ? '#fff' : '#aaa',
+              cursor: isFormValid ? 'pointer' : 'default',
+              transition: 'background 0.2s, color 0.2s',
+            }}
+          >
+            SUBMIT
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </>
   )
 }
 
@@ -278,26 +401,140 @@ const styles = {
     resize: 'vertical',
     outline: 'none',
   },
-  submitBtn: {
-    background: '#e8e8e8',
-    border: '1px solid #c9c9c9',
-    borderRadius: 4,
-    height: 42,
-    width: '100%',
-    color: '#fff',
+  agentSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 10,
+  },
+  agentHeading: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 700,
+    fontSize: 10,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase',
+    color: 'rgba(0,0,0,0.45)',
+  },
+  agentSub: {
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 400,
-    fontSize: 16,
-    lineHeight: 1.4,
+    fontSize: 12,
+    color: '#000',
+    lineHeight: 1.5,
+  },
+  agentOptions: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: 10,
+    marginTop: 4,
+  },
+  agentCard: {
+    border: '1px solid #e2e2e2',
+    borderRadius: 8,
+    padding: '14px 10px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: 6,
     cursor: 'pointer',
+    transition: 'background 0.18s, border-color 0.18s',
+    background: '#fff',
+  },
+  agentAvatar: {
+    width: 36,
+    height: 36,
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 700,
+    fontSize: 16,
+    flexShrink: 0,
+    transition: 'background 0.18s, color 0.18s',
+  },
+  agentCardName: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 13,
+    transition: 'color 0.18s',
+  },
+  agentWaitRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 4,
+  },
+  agentWait: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 10,
+    letterSpacing: 0.2,
+    transition: 'color 0.18s',
+  },
+  submitBtn: {
+    border: 'none',
+    borderRadius: 80,
+    height: 40,
+    width: '100%',
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 10,
+    letterSpacing: 0.312,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
   },
-  successWrap: {
+  modalBackdrop: {
+    position: 'fixed',
+    inset: 0,
+    background: 'rgba(0,0,0,0.45)',
+    display: 'flex',
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    zIndex: 100,
+    animation: 'fadeIn 0.2s ease',
+  },
+  modalCard: {
+    background: '#fff',
+    borderRadius: '16px 16px 0 0',
+    padding: '32px 24px 40px',
+    width: '100%',
     display: 'flex',
     flexDirection: 'column',
+    alignItems: 'center',
     gap: 12,
+    animation: 'slideUp 0.3s ease',
+  },
+  modalIcon: {
+    marginBottom: 4,
+  },
+  modalTitle: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 18,
+    color: '#000',
+    letterSpacing: 0.2,
+  },
+  modalSubtitle: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 13,
+    color: 'rgba(0,0,0,0.55)',
+    textAlign: 'center',
+    lineHeight: 1.5,
+    marginBottom: 8,
+  },
+  modalBtn: {
+    background: '#000',
+    border: 'none',
+    borderRadius: 80,
+    height: 40,
+    width: '100%',
+    color: '#fff',
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 10,
+    letterSpacing: 0.312,
+    cursor: 'pointer',
   },
 }
