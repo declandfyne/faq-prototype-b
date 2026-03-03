@@ -1,3 +1,18 @@
+const logoSvgs = {
+  klarna: (
+    <svg width="64" height="24" viewBox="0 0 64 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Klarna">
+      <rect width="64" height="24" rx="4" fill="#FFB3C7"/>
+      <text x="32" y="16" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="11" fill="#17120F" letterSpacing="0.3">klarna</text>
+    </svg>
+  ),
+  afterpay: (
+    <svg width="80" height="24" viewBox="0 0 80 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Afterpay">
+      <rect width="80" height="24" rx="4" fill="#B2FCE4"/>
+      <text x="40" y="16" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="700" fontSize="11" fill="#000" letterSpacing="0.3">Afterpay</text>
+    </svg>
+  ),
+}
+
 export default function AccordionItem({ question, isOpen, onToggle, onChatClick }) {
   const open = isOpen
 
@@ -35,6 +50,13 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
             ? <div className="accordion-answer-html" style={styles.answer} dangerouslySetInnerHTML={{ __html: question.answer }} />
             : <p style={{ ...styles.answer, whiteSpace: 'pre-line' }}>{question.answer}</p>
           }
+          {question.logos && (
+            <div style={styles.logosRow}>
+              {question.logos.map((logo) => logoSvgs[logo] && (
+                <span key={logo}>{logoSvgs[logo]}</span>
+              ))}
+            </div>
+          )}
           <button style={styles.chatBtn} onClick={() => onChatClick && onChatClick()}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M14 8c0 3.314-2.686 6-6 6a5.97 5.97 0 0 1-3.071-.844L2 14l.844-2.929A5.97 5.97 0 0 1 2 8c0-3.314 2.686-6 6-6s6 2.686 6 6Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
@@ -96,6 +118,12 @@ const styles = {
     lineHeight: 1.4,
     letterSpacing: 0.18,
     color: '#1e1e1e',
+  },
+  logosRow: {
+    display: 'flex',
+    flexDirection: 'row',
+    gap: 8,
+    alignItems: 'center',
   },
   chatBtn: {
     border: '1px solid #000',

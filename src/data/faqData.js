@@ -104,6 +104,7 @@ export const categories = [
         title: 'Buy Now, Pay Later',
         subQuestion: 'Having an issue with Buy Now, Pay Later?',
         answer: 'We support several Buy Now, Pay Later options at checkout. If you are experiencing issues with a BNPL payment, we recommend contacting the BNPL provider directly as they manage the payment plan. If you need further assistance, our team is happy to help.',
+        logos: ['klarna', 'afterpay'],
       },
       {
         id: 'payments-4',

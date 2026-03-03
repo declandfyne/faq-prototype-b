@@ -68,7 +68,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
         {/* Subject */}
         <div style={styles.field}>
           <label style={styles.label}>
-            Subject<span style={styles.required}>*</span>
+            What do you need help with?<span style={styles.required}>*</span>
           </label>
           <select
             name="subject"

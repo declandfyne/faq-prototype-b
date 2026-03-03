@@ -172,7 +172,7 @@ const styles = {
   heroTitle: {
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
-    fontSize: 18,
+    fontSize: 21,
     letterSpacing: 0.5616,
     color: '#000',
     lineHeight: 'normal',
