@@ -1,10 +1,18 @@
 import { useState, useEffect } from 'react'
 
-const AGENTS = ['Scott', 'Emma', 'James', 'Sophie', 'Liam']
+// Mock customer records for prototype demo
+const ORDER_RECORDS = [
+  { orderNumber: '12345678901', email: 'declan@dfyne.com',      agent: 'Scott'  },
+  { orderNumber: '98765432109', email: 'test@example.com',      agent: 'Emma'   },
+  { orderNumber: '11223344556', email: 'hannah@example.com',    agent: 'James'  },
+  { orderNumber: '55667788990', email: 'sophie@example.com',    agent: 'Sophie' },
+  { orderNumber: '10293847561', email: 'liam@example.com',      agent: 'Liam'   },
+]
 
-function getAgentForOrder(orderNumber) {
-  const sum = orderNumber.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
-  return AGENTS[sum % AGENTS.length]
+function findRecord(orderNumber, email) {
+  return ORDER_RECORDS.find(
+    (r) => r.orderNumber === orderNumber.trim() && r.email.toLowerCase() === email.trim().toLowerCase()
+  ) || null
 }
 
 function validateField(name, value, showOrderNumber) {
@@ -26,6 +34,13 @@ function validateField(name, value, showOrderNumber) {
       return ''
   }
 }
+
+const CheckIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="9" cy="9" r="9" fill="#000"/>
+    <path d="M5 9l3 3 5-5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+)
 
 export default function ContactForm({ category, prefill, questions = [], highlighted }) {
   const [form, setForm] = useState({
@@ -61,8 +76,12 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     'All Other Regions',
   ]
   const showOrderNumber = !NO_ORDER_SUBJECTS.includes(form.subject)
-  const showAgentPicker = showOrderNumber && form.orderNumber.trim().length === 11
-  const previousAgent = showAgentPicker ? getAgentForOrder(form.orderNumber.trim()) : null
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
+  const matchedRecord = showOrderNumber && form.orderNumber.trim().length === 11 && isEmailValid
+    ? findRecord(form.orderNumber, form.email)
+    : null
+  const showAgentPicker = matchedRecord !== null
+  const previousAgent = matchedRecord ? matchedRecord.agent : null
 
   const errors = {
     subject: validateField('subject', form.subject, showOrderNumber),
@@ -110,14 +129,16 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     ? `Get in touch and we'll sort out your ${category.label.toLowerCase()} query. We'll get back to you ASAP.`
     : "Get in touch and we'll sort you out. We'll get back to you ASAP."
 
-  function fieldStyle(name) {
+  function fieldStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
-    return { ...styles.input, borderColor: hasError ? '#e53e3e' : '#d7d7d7' }
+    const valid = value.trim() !== '' && !errors[name]
+    return { ...styles.input, borderColor: hasError ? '#e53e3e' : '#d7d7d7', paddingRight: valid ? 38 : 8 }
   }
 
-  function textareaStyle(name) {
+  function textareaStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
-    return { ...styles.textarea, borderColor: hasError ? '#e53e3e' : '#d7d7d7' }
+    const valid = value.trim() !== '' && !errors[name]
+    return { ...styles.textarea, borderColor: hasError ? '#e53e3e' : '#d7d7d7', paddingRight: valid ? 38 : 8 }
   }
 
   return (
@@ -155,18 +176,29 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             <label style={styles.label}>
               What do you need help with?<span style={styles.required}>*</span>
             </label>
-            <select
-              name="subject"
-              value={form.subject}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              style={{ ...styles.select, borderColor: touched.subject && errors.subject ? '#e53e3e' : '#d7d7d7' }}
-            >
-              <option value="" disabled>Select a subject</option>
-              {questions.map((q) => (
-                <option key={q.id} value={q.title}>{q.title}</option>
-              ))}
-            </select>
+            <div style={{ position: 'relative' }}>
+              <select
+                name="subject"
+                value={form.subject}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                style={{
+                  ...styles.select,
+                  borderColor: touched.subject && errors.subject ? '#e53e3e' : '#d7d7d7',
+                  paddingRight: form.subject && !errors.subject ? 60 : 32,
+                }}
+              >
+                <option value="" disabled>Select a subject</option>
+                {questions.map((q) => (
+                  <option key={q.id} value={q.title}>{q.title}</option>
+                ))}
+              </select>
+              {form.subject && !errors.subject && (
+                <span style={{ ...styles.fieldCheck, right: 36 }}>
+                  <CheckIcon />
+                </span>
+              )}
+            </div>
             {touched.subject && errors.subject && (
               <p style={styles.errorMsg}>{errors.subject}</p>
             )}
@@ -178,14 +210,19 @@ export default function ContactForm({ category, prefill, questions = [], highlig
               <label style={styles.label}>
                 First Name<span style={styles.required}>*</span>
               </label>
-              <input
-                name="firstName"
-                value={form.firstName}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                placeholder="Hannah"
-                style={fieldStyle('firstName')}
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  name="firstName"
+                  value={form.firstName}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  placeholder="Hannah"
+                  style={fieldStyle('firstName', form.firstName)}
+                />
+                {form.firstName.trim() !== '' && !errors.firstName && (
+                  <span style={styles.fieldCheck}><CheckIcon /></span>
+                )}
+              </div>
               {touched.firstName && errors.firstName && (
                 <p style={styles.errorMsg}>{errors.firstName}</p>
               )}
@@ -207,15 +244,20 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             <label style={styles.label}>
               Email<span style={styles.required}>*</span>
             </label>
-            <input
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              placeholder="hp@example.com"
-              style={fieldStyle('email')}
-            />
+            <div style={{ position: 'relative' }}>
+              <input
+                name="email"
+                type="email"
+                value={form.email}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                placeholder="hp@example.com"
+                style={fieldStyle('email', form.email)}
+              />
+              {form.email.trim() !== '' && !errors.email && (
+                <span style={styles.fieldCheck}><CheckIcon /></span>
+              )}
+            </div>
             {touched.email && errors.email && (
               <p style={styles.errorMsg}>{errors.email}</p>
             )}
@@ -226,23 +268,27 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             <div style={styles.field}>
               <label style={styles.label}>
                 What is your order number?<span style={styles.required}>*</span>
-                <span style={styles.hint}> — 11 digits</span>
+                <span style={styles.hint}> — 11 characters</span>
               </label>
-              <input
-                name="orderNumber"
-                value={form.orderNumber}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                placeholder="12345678910"
-                maxLength={11}
-                style={fieldStyle('orderNumber')}
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  name="orderNumber"
+                  value={form.orderNumber}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  placeholder="ABC12345678"
+                  maxLength={11}
+                  style={fieldStyle('orderNumber', form.orderNumber)}
+                />
+                {form.orderNumber.trim().length === 11 && !errors.orderNumber && (
+                  <span style={styles.fieldCheck}><CheckIcon /></span>
+                )}
+              </div>
               {touched.orderNumber && errors.orderNumber ? (
                 <p style={styles.errorMsg}>{errors.orderNumber}</p>
-              ) : form.orderNumber.trim().length > 0 && (
+              ) : form.orderNumber.trim().length > 0 && form.orderNumber.trim().length < 11 && (
                 <p style={styles.charCount}>
                   {form.orderNumber.trim().length}/11 characters
-                  {form.orderNumber.trim().length === 11 && ' ✓'}
                 </p>
               )}
             </div>
@@ -326,14 +372,19 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           {/* Question */}
           <div style={styles.field}>
             <label style={styles.label}>What is your question?<span style={styles.required}>*</span></label>
-            <textarea
-              name="question"
-              value={form.question}
-              onChange={handleChange}
-              onBlur={handleBlur}
-              placeholder="I need help with something"
-              style={textareaStyle('question')}
-            />
+            <div style={{ position: 'relative' }}>
+              <textarea
+                name="question"
+                value={form.question}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                placeholder="I need help with something"
+                style={textareaStyle('question', form.question)}
+              />
+              {form.question.trim() !== '' && !errors.question && (
+                <span style={{ ...styles.fieldCheck, top: 11, transform: 'none' }}><CheckIcon /></span>
+              )}
+            </div>
             {touched.question && errors.question && (
               <p style={styles.errorMsg}>{errors.question}</p>
             )}
@@ -557,6 +608,14 @@ const styles = {
     fontSize: 10,
     letterSpacing: 0.2,
     transition: 'color 0.18s',
+  },
+  fieldCheck: {
+    position: 'absolute',
+    right: 10,
+    top: '50%',
+    transform: 'translateY(-50%)',
+    display: 'flex',
+    pointerEvents: 'none',
   },
   submitBtn: {
     border: 'none',
