@@ -9,6 +9,8 @@ function getAgentForOrder(orderNumber) {
 
 function validateField(name, value, showOrderNumber) {
   switch (name) {
+    case 'subject':
+      return value.trim() === '' ? 'Please select a subject' : ''
     case 'firstName':
       return value.trim() === '' ? 'First name is required' : ''
     case 'email':
@@ -59,27 +61,25 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     'All Other Regions',
   ]
   const showOrderNumber = !NO_ORDER_SUBJECTS.includes(form.subject)
-  const showAgentPicker = showOrderNumber && form.orderNumber.trim().length >= 4
+  const showAgentPicker = showOrderNumber && form.orderNumber.trim().length === 11
   const previousAgent = showAgentPicker ? getAgentForOrder(form.orderNumber.trim()) : null
 
   const errors = {
+    subject: validateField('subject', form.subject, showOrderNumber),
     firstName: validateField('firstName', form.firstName, showOrderNumber),
     email: validateField('email', form.email, showOrderNumber),
     orderNumber: validateField('orderNumber', form.orderNumber, showOrderNumber),
     question: validateField('question', form.question, showOrderNumber),
+    agentPreference: showAgentPicker && agentPreference === null ? 'Please choose who you would like to speak with' : '',
   }
 
   const isFormValid =
-    form.subject.trim() !== '' &&
+    !errors.subject &&
     !errors.firstName &&
     !errors.email &&
     !errors.orderNumber &&
     !errors.question &&
-    form.firstName.trim() !== '' &&
-    form.email.trim() !== '' &&
-    form.question.trim() !== '' &&
-    (!showOrderNumber || form.orderNumber.trim().length === 11) &&
-    (!showAgentPicker || agentPreference !== null)
+    !errors.agentPreference
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -92,7 +92,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
   function handleSubmit(e) {
     e.preventDefault()
     if (!isFormValid) {
-      setTouched({ firstName: true, email: true, orderNumber: true, question: true })
+      setTouched({ subject: true, firstName: true, email: true, orderNumber: true, question: true, agentPreference: true })
       return
     }
     setShowModal(true)
@@ -159,13 +159,17 @@ export default function ContactForm({ category, prefill, questions = [], highlig
               name="subject"
               value={form.subject}
               onChange={handleChange}
-              style={styles.select}
+              onBlur={handleBlur}
+              style={{ ...styles.select, borderColor: touched.subject && errors.subject ? '#e53e3e' : '#d7d7d7' }}
             >
               <option value="" disabled>Select a subject</option>
               {questions.map((q) => (
                 <option key={q.id} value={q.title}>{q.title}</option>
               ))}
             </select>
+            {touched.subject && errors.subject && (
+              <p style={styles.errorMsg}>{errors.subject}</p>
+            )}
           </div>
 
           {/* First + Last Name */}
@@ -313,6 +317,9 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                   </div>
                 </button>
               </div>
+              {touched.agentPreference && errors.agentPreference && (
+                <p style={styles.errorMsg}>{errors.agentPreference}</p>
+              )}
             </div>
           )}
 
