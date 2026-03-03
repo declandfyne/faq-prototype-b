@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 const logoFiles = {
-  klarna: '/klarnalogo.png',
-  afterpay: '/afterpaylogo.png',
+  klarna: '/klarnalogo.svg',
+  afterpay: '/afterpaylogo.svg',
 }
 
 export default function AccordionItem({ question, isOpen, onToggle, onChatClick }) {
@@ -27,7 +27,6 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
     >
       {/* Header row */}
       <button style={styles.titleRow} onClick={onToggle} aria-expanded={open}>
-        <span style={styles.titleText}>{question.title}</span>
         {question.logos && (
           <div style={styles.headerLogos}>
             {question.logos.map((logo) => logoFiles[logo] && (
@@ -35,6 +34,7 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
             ))}
           </div>
         )}
+        <span style={styles.titleText}>{question.title}</span>
         <svg
           width="20"
           height="20"
@@ -114,6 +114,7 @@ const styles = {
     alignItems: 'center',
     gap: 6,
     flexShrink: 0,
+    marginRight: 8,
   },
   headerLogoImg: {
     height: 18,

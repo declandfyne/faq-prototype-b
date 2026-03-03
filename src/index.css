@@ -73,10 +73,25 @@ input, textarea, select {
 
 .accordion-answer-html ul {
   padding-left: 20px;
-  margin: 2px 0;
+  margin: 4px 0;
 }
 
 .accordion-answer-html ul ul {
   padding-left: 16px;
   margin: 0;
+}
+
+.accordion-answer-html li {
+  margin-bottom: 3px;
+}
+
+.accordion-answer-html .sec {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.45);
+  margin-top: 12px;
+  margin-bottom: 3px;
 }
