@@ -37,7 +37,7 @@ function validateField(name, value, showOrderNumber) {
 
 const CheckIcon = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="9" cy="9" r="9" fill="#000"/>
+    <circle cx="9" cy="9" r="9" fill="#c8c8c8"/>
     <path d="M5 9l3 3 5-5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
 )
@@ -297,6 +297,11 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           {/* Agent picker */}
           {showAgentPicker && (
             <div style={styles.agentSection} className="faq-section-enter">
+              <div style={styles.greetingBanner}>
+                <p style={styles.greetingText}>
+                  Hey {form.firstName.trim() || 'there'}, let's sort out your issue!
+                </p>
+              </div>
               <p style={styles.agentHeading}>Your previous agent</p>
               <p style={styles.agentSub}>
                 We found <strong>{previousAgent}</strong> handled your last case. Who would you like to speak with?
@@ -539,6 +544,18 @@ const styles = {
     resize: 'vertical',
     outline: 'none',
     transition: 'border-color 0.15s',
+  },
+  greetingBanner: {
+    background: '#000',
+    borderRadius: 8,
+    padding: '14px 16px',
+  },
+  greetingText: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 14,
+    color: '#fff',
+    lineHeight: 1.4,
   },
   agentSection: {
     display: 'flex',
