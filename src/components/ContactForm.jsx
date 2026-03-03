@@ -35,6 +35,13 @@ function validateField(name, value, showOrderNumber) {
   }
 }
 
+const GreenCheck = () => (
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"
+    style={{ display: 'inline-block', verticalAlign: 'middle', marginLeft: 4, flexShrink: 0 }}>
+    <path d="M2 6.5l3 3 5-5" stroke="#22c55e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+)
+
 const CheckIcon = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="9" cy="9" r="9" fill="#c8c8c8"/>
@@ -134,17 +141,15 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     ? `Get in touch and we'll sort out your ${category.label.toLowerCase()} query. We'll get back to you ASAP.`
     : "Get in touch and we'll sort you out. We'll get back to you ASAP."
 
-  function fieldStyle(name, value = '', valid = false) {
+  function fieldStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
-    const hasValue = value.trim() !== ''
-    const paddingRight = valid ? 56 : hasValue ? 32 : 8
+    const paddingRight = value.trim() !== '' ? 32 : 8
     return { ...styles.input, borderColor: hasError ? '#e53e3e' : '#d7d7d7', paddingRight }
   }
 
-  function textareaStyle(name, value = '', valid = false) {
+  function textareaStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
-    const hasValue = value.trim() !== ''
-    const paddingRight = valid ? 56 : hasValue ? 32 : 8
+    const paddingRight = value.trim() !== '' ? 32 : 8
     return { ...styles.textarea, borderColor: hasError ? '#e53e3e' : '#d7d7d7', paddingRight }
   }
 
@@ -182,6 +187,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           <div style={styles.field}>
             <label style={styles.label}>
               What do you need help with?<span style={styles.required}>*</span>
+              {form.subject && !errors.subject && <GreenCheck />}
             </label>
             <div style={{ position: 'relative' }}>
               <select
@@ -204,9 +210,6 @@ export default function ContactForm({ category, prefill, questions = [], highlig
               <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', display: 'flex', pointerEvents: 'none' }}>
                 <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </span>
-              {form.subject && !errors.subject && (
-                <span style={{ ...styles.iconCheck, right: 52 }}><CheckIcon /></span>
-              )}
               {form.subject && (
                 <button type="button" style={{ ...styles.iconClear, right: 28 }} onClick={() => clearField('subject')}>
                   <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -223,6 +226,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             <div style={styles.fieldHalf}>
               <label style={styles.label}>
                 First Name<span style={styles.required}>*</span>
+                {form.firstName.trim() && !errors.firstName && <GreenCheck />}
               </label>
               <div style={{ position: 'relative' }}>
                 <input
@@ -231,11 +235,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                   onChange={handleChange}
                   onBlur={handleBlur}
                   placeholder="Hannah"
-                  style={fieldStyle('firstName', form.firstName, form.firstName.trim() && !errors.firstName)}
+                  style={fieldStyle('firstName', form.firstName)}
                 />
-                {form.firstName.trim() && !errors.firstName && (
-                  <span style={styles.iconCheck}><CheckIcon /></span>
-                )}
                 {form.firstName && (
                   <button type="button" style={styles.iconClear} onClick={() => clearField('firstName')}>
                     <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -262,6 +263,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           <div style={styles.field}>
             <label style={styles.label}>
               Email<span style={styles.required}>*</span>
+              {form.email.trim() && !errors.email && <GreenCheck />}
             </label>
             <div style={{ position: 'relative' }}>
               <input
@@ -271,11 +273,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="hp@example.com"
-                style={fieldStyle('email', form.email, form.email.trim() && !errors.email)}
+                style={fieldStyle('email', form.email)}
               />
-              {form.email.trim() && !errors.email && (
-                <span style={styles.iconCheck}><CheckIcon /></span>
-              )}
               {form.email && (
                 <button type="button" style={styles.iconClear} onClick={() => clearField('email')}>
                   <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -293,6 +292,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
               <label style={styles.label}>
                 What is your order number?<span style={styles.required}>*</span>
                 <span style={styles.hint}> — 11 characters</span>
+                {form.orderNumber.trim().length === 11 && !errors.orderNumber && <GreenCheck />}
               </label>
               <div style={{ position: 'relative' }}>
                 <input
@@ -302,11 +302,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                   onBlur={handleBlur}
                   placeholder="ABC12345678"
                   maxLength={11}
-                  style={fieldStyle('orderNumber', form.orderNumber, form.orderNumber.trim().length === 11 && !errors.orderNumber)}
+                  style={fieldStyle('orderNumber', form.orderNumber)}
                 />
-                {form.orderNumber.trim().length === 11 && !errors.orderNumber && (
-                  <span style={styles.iconCheck}><CheckIcon /></span>
-                )}
                 {form.orderNumber && (
                   <button type="button" style={styles.iconClear} onClick={() => clearField('orderNumber')}>
                     <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -326,7 +323,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           {/* Agent picker */}
           {showAgentPicker && (
             <div style={styles.agentSection} className="faq-section-enter">
-              <div style={styles.greetingBanner}>
+              <div style={styles.greetingBanner} className="banner-reveal">
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ flexShrink: 0, marginTop: 1 }}>
                   <path d="M3 10a7 7 0 1 1 14 0" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5" strokeLinecap="round"/>
                   <rect x="2" y="10" width="3" height="5" rx="1.5" stroke="rgba(255,255,255,0.85)" strokeWidth="1.5"/>
@@ -406,7 +403,10 @@ export default function ContactForm({ category, prefill, questions = [], highlig
 
           {/* Question */}
           <div style={styles.field}>
-            <label style={styles.label}>What is your question?<span style={styles.required}>*</span></label>
+            <label style={styles.label}>
+              What is your question?<span style={styles.required}>*</span>
+              {form.question.trim() && !errors.question && <GreenCheck />}
+            </label>
             <div style={{ position: 'relative' }}>
               <textarea
                 name="question"
@@ -414,11 +414,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 onChange={handleChange}
                 onBlur={handleBlur}
                 placeholder="I need help with something"
-                style={textareaStyle('question', form.question, form.question.trim() && !errors.question)}
+                style={textareaStyle('question', form.question)}
               />
-              {form.question.trim() && !errors.question && (
-                <span style={{ ...styles.iconCheck, top: 10, transform: 'none' }}><CheckIcon /></span>
-              )}
               {form.question && (
                 <button type="button" style={{ ...styles.iconClear, top: 10, transform: 'none' }} onClick={() => clearField('question')}>
                   <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -664,14 +661,6 @@ const styles = {
     fontSize: 10,
     letterSpacing: 0.2,
     transition: 'color 0.18s',
-  },
-  iconCheck: {
-    position: 'absolute',
-    right: 32,
-    top: '50%',
-    transform: 'translateY(-50%)',
-    display: 'flex',
-    pointerEvents: 'none',
   },
   iconClear: {
     position: 'absolute',
