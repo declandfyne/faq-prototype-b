@@ -1,0 +1,271 @@
+import { useState, useRef } from 'react'
+import Header from './components/Header.jsx'
+import CategoryGrid from './components/CategoryGrid.jsx'
+import AccordionItem from './components/AccordionItem.jsx'
+import ContactForm from './components/ContactForm.jsx'
+import Footer from './components/Footer.jsx'
+import { categories } from './data/faqData.js'
+
+export default function App() {
+  const [activeCategoryId, setActiveCategoryId] = useState(null)
+  const [openQuestionId, setOpenQuestionId] = useState(null)
+  const [formPrefill, setFormPrefill] = useState(null)
+  const [formHighlighted, setFormHighlighted] = useState(false)
+  const contactFormRef = useRef(null)
+  const faqSectionRef = useRef(null)
+  const frameRef = useRef(null)
+  const headerRef = useRef(null)
+
+  const activeCategory = categories.find((c) => c.id === activeCategoryId)
+  const formQuestions = activeCategory
+    ? activeCategory.questions
+    : categories.flatMap((c) => c.questions)
+
+  function getHeaderHeight() {
+    return headerRef.current ? headerRef.current.offsetHeight : 0
+  }
+
+  function scrollToSection(ref) {
+    if (!ref.current || !frameRef.current) return
+    const frameTop = frameRef.current.getBoundingClientRect().top
+    const targetTop = ref.current.getBoundingClientRect().top
+    const offset = targetTop - frameTop + frameRef.current.scrollTop - getHeaderHeight()
+    frameRef.current.scrollTo({ top: offset, behavior: 'smooth' })
+  }
+
+  function scrollToForm() {
+    if (!contactFormRef.current || !frameRef.current) return
+    const frameTop = frameRef.current.getBoundingClientRect().top
+    const formTop = contactFormRef.current.getBoundingClientRect().top
+    const offset = formTop - frameTop + frameRef.current.scrollTop - getHeaderHeight()
+    frameRef.current.scrollTo({ top: offset, behavior: 'smooth' })
+    setFormHighlighted(false)
+    setTimeout(() => setFormHighlighted(true), 400)
+    setTimeout(() => setFormHighlighted(false), 1100)
+  }
+
+  return (
+    <div style={styles.page}>
+      <div ref={frameRef} style={styles.mobileFrame}>
+        <div ref={headerRef}>
+          <Header />
+        </div>
+
+        <main style={styles.main}>
+          {/* Hero */}
+          <section style={styles.hero}>
+            <p style={styles.heroTitle}>Let us help you.</p>
+            <p style={styles.heroBody}>
+              We pride ourselves in the customer service we provide. If there is
+              anything at all you need help with. Get in touch.
+            </p>
+          </section>
+
+          {/* CTA Buttons */}
+          <section style={styles.ctas}>
+            <button style={styles.btnPrimary} onClick={() => window.open('https://swap-os.com/', '_blank')}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 8a6 6 0 1 0 6-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                <path d="M2 4.5V8h3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              MAKE A RETURN
+            </button>
+            <button style={styles.btnOutline} onClick={scrollToForm}>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M14 8c0 3.314-2.686 6-6 6a5.97 5.97 0 0 1-3.071-.844L2 14l.844-2.929A5.97 5.97 0 0 1 2 8c0-3.314 2.686-6 6-6s6 2.686 6 6Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+              </svg>
+              CHAT TO US
+            </button>
+          </section>
+
+          <div style={styles.divider} />
+
+          {/* Category section */}
+          <section style={styles.section}>
+            <p style={styles.sectionTitle}>Here are our most frequently asked questions</p>
+            <p style={styles.sectionBody}>Find answers to common questions.</p>
+          </section>
+
+          {/* Category grid */}
+          <section style={styles.gridWrap}>
+            <CategoryGrid
+              categories={categories}
+              activeId={activeCategoryId}
+              onSelect={(id) => {
+                const next = id === activeCategoryId ? null : id
+                setActiveCategoryId(next)
+                setOpenQuestionId(null)
+                if (next) setTimeout(() => scrollToSection(faqSectionRef), 100)
+              }}
+            />
+          </section>
+
+          {/* FAQ Accordion — only shown when a category is active */}
+          {activeCategory && (
+            <div className="faq-section-enter" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <div ref={faqSectionRef} style={styles.divider} />
+
+              <section style={styles.section}>
+                <p style={styles.sectionTitle}>{activeCategory.faqTitle}</p>
+                <p style={styles.sectionBody}>{activeCategory.faqSubtitle}</p>
+              </section>
+
+              <section style={styles.accordionWrap}>
+                {activeCategory.questions.map((q) => (
+                  <AccordionItem
+                    key={q.id}
+                    question={q}
+                    isOpen={openQuestionId === q.id}
+                    onToggle={() => setOpenQuestionId(openQuestionId === q.id ? null : q.id)}
+                    onChatClick={() => {
+                      setFormPrefill({ subject: q.title })
+                      setTimeout(() => scrollToForm(), 100)
+                    }}
+                  />
+                ))}
+              </section>
+            </div>
+          )}
+
+          <div style={styles.divider} />
+
+          {/* Contact Form — always visible, copy adapts to selected category */}
+          <div ref={contactFormRef}>
+            <ContactForm category={activeCategory} prefill={formPrefill} questions={formQuestions} highlighted={formHighlighted} />
+          </div>
+
+          <div style={styles.divider} />
+        </main>
+
+        <Footer />
+      </div>
+    </div>
+  )
+}
+
+const styles = {
+  page: {
+    minHeight: '100vh',
+    background: '#f5f5f5',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+    padding: '24px 0',
+  },
+  mobileFrame: {
+    width: '100%',
+    maxWidth: 471,
+    minWidth: 320,
+    background: '#fff',
+    height: 852,
+    overflowY: 'scroll',
+    display: 'flex',
+    flexDirection: 'column',
+    flexShrink: 0,
+  },
+  main: {
+    flex: 1,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 24,
+  },
+  hero: {
+    padding: '24px 16px 0',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 4,
+  },
+  heroTitle: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 18,
+    letterSpacing: 0.5616,
+    color: '#000',
+    lineHeight: 'normal',
+  },
+  heroBody: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 12,
+    letterSpacing: 0.348,
+    color: 'rgba(46,24,20,0.62)',
+    lineHeight: 1.35,
+  },
+  ctas: {
+    padding: '0 16px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 8,
+  },
+  btnPrimary: {
+    background: '#000',
+    border: '1px solid #2a2929',
+    borderRadius: 80,
+    height: 32,
+    width: '100%',
+    color: '#fff',
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 10,
+    letterSpacing: 0.312,
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  btnOutline: {
+    background: '#fff',
+    border: '1px solid #2a2929',
+    borderRadius: 80,
+    height: 32,
+    width: '100%',
+    color: '#000',
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 10,
+    letterSpacing: 0.312,
+    cursor: 'pointer',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  divider: {
+    height: 1,
+    background: '#e2e2e2',
+    margin: '0 16px',
+    flexShrink: 0,
+  },
+  section: {
+    padding: '0 16px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 6,
+  },
+  sectionTitle: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 18,
+    letterSpacing: 0.5616,
+    color: '#000',
+    lineHeight: 'normal',
+  },
+  sectionBody: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 12,
+    letterSpacing: 0.18,
+    color: 'rgba(46,24,20,0.62)',
+    lineHeight: 1.35,
+  },
+  gridWrap: {
+    padding: '0 16px',
+  },
+  accordionWrap: {
+    padding: '0 16px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 8,
+  },
+}

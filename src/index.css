@@ -1,0 +1,63 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: #fff;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: 'Raleway', sans-serif;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input, textarea, select {
+  font-family: 'Raleway', sans-serif;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes formPulse {
+  0%   { box-shadow: 0 0 0 0px rgba(0,0,0,0.15); }
+  40%  { box-shadow: 0 0 0 6px rgba(0,0,0,0.08); }
+  100% { box-shadow: 0 0 0 0px rgba(0,0,0,0); }
+}
+
+.faq-section-enter {
+  animation: fadeSlideUp 0.35s ease both;
+}
+
+.accordion-body-enter {
+  animation: slideDown 0.25s ease both;
+}
+
+.form-pulse {
+  animation: formPulse 0.7s ease forwards;
+}
