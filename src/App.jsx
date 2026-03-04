@@ -112,7 +112,7 @@ export default function App() {
 
           {/* Category section */}
           <section style={styles.section}>
-            <p style={{ ...styles.sectionTitle, letterSpacing: '0.15em', fontSize: 15, fontWeight: 700 }}>FREQUENTLY ASKED</p>
+            <p style={{ ...styles.sectionTitle, letterSpacing: '0.08em', fontSize: 15, fontWeight: 700 }}>FREQUENTLY ASKED</p>
           </section>
 
           <SearchBar onSelect={handleSearchSelect} />
@@ -232,14 +232,14 @@ const styles = {
   btnPrimary: {
     background: '#000',
     border: '1px solid #2a2929',
-    borderRadius: 2,
+    borderRadius: 50,
     height: 40,
     width: '100%',
     color: '#fff',
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
     fontSize: 10,
-    letterSpacing: '0.12em',
+    letterSpacing: '0.08em',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -249,14 +249,14 @@ const styles = {
   btnOutline: {
     background: '#fff',
     border: '1px solid #2a2929',
-    borderRadius: 2,
+    borderRadius: 50,
     height: 40,
     width: '100%',
     color: '#000',
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
     fontSize: 10,
-    letterSpacing: '0.12em',
+    letterSpacing: '0.08em',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',

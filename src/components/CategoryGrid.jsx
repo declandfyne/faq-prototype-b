@@ -52,6 +52,7 @@ export default function CategoryGrid({ categories, activeId, onSelect }) {
               ...styles.card,
               background: isActive ? '#000' : '#fff',
               color: isActive ? '#fff' : '#000',
+              border: isActive ? '1px solid #111111' : '1px solid #d0d0d0',
             }}
           >
             {icon && icon(iconColor)}
@@ -76,8 +77,8 @@ const styles = {
     width: '100%',
   },
   card: {
-    border: '1.5px solid #111111',
-    borderRadius: 2,
+    border: '1px solid #d0d0d0',
+    borderRadius: 10,
     height: 120,
     display: 'flex',
     flexDirection: 'column',

@@ -58,7 +58,7 @@ const styles = {
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 400,
     fontSize: 10,
-    letterSpacing: '0.12em',
+    letterSpacing: '0.08em',
     textTransform: 'uppercase',
   },
   bannerBody: {

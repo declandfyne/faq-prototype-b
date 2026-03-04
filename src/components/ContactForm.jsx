@@ -655,7 +655,7 @@ const styles = {
   },
   input: {
     border: '1px solid #d7d7d7',
-    borderRadius: 5,
+    borderRadius: 8,
     height: 40,
     padding: '0 8px',
     fontSize: 14,
@@ -670,7 +670,7 @@ const styles = {
   },
   select: {
     border: '1px solid #d7d7d7',
-    borderRadius: 5,
+    borderRadius: 8,
     height: 40,
     padding: '0 8px',
     fontSize: 14,
@@ -690,7 +690,7 @@ const styles = {
   },
   textarea: {
     border: '1px solid #d7d7d7',
-    borderRadius: 5,
+    borderRadius: 8,
     height: 111,
     padding: '8px',
     fontSize: 14,
@@ -870,13 +870,13 @@ const styles = {
   },
   submitBtn: {
     border: 'none',
-    borderRadius: 2,
+    borderRadius: 50,
     height: 40,
     width: '100%',
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
     fontSize: 10,
-    letterSpacing: '0.12em',
+    letterSpacing: '0.08em',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -902,7 +902,7 @@ const styles = {
   },
   modalCard: {
     background: '#fff',
-    borderRadius: '16px 16px 0 0',
+    borderRadius: '20px 20px 0 0',
     padding: '32px 24px 40px',
     width: '100%',
     display: 'flex',
@@ -933,7 +933,7 @@ const styles = {
   modalBtn: {
     background: '#000',
     border: 'none',
-    borderRadius: 80,
+    borderRadius: 50,
     height: 40,
     width: '100%',
     color: '#fff',
