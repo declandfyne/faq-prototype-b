@@ -148,7 +148,6 @@ export const categories = [
       {
         id: 'payments-0',
         title: 'Accepted Payment Methods',
-        iconKey: 'help',
         subQuestion: 'What payment methods do we accept?',
         answer: `We accept a wide range of payment methods to make checkout as easy as possible.<br><br><span class="sec">Cards</span><ul><li>Visa</li><li>Mastercard</li><li>American Express</li></ul><span class="sec">Buy Now, Pay Later</span><ul><li>Klarna</li><li>Afterpay</li></ul>`,
         logos: ['visa', 'mastercard', 'amex', 'klarna', 'afterpay'],
@@ -156,14 +155,12 @@ export const categories = [
       {
         id: 'payments-1',
         title: 'Cancelled Payment',
-        iconKey: 'alert',
         subQuestion: 'Did a payment get cancelled?',
         answer: `This is most commonly caused by <strong>information not matching</strong> at checkout — for example, if the billing address entered does not match the address your card is registered to.<br><br><span class="sec">What to do</span>Please double check all information entered and ensure it is accurate before re-placing your order.<br><br>Please note refunds can take <strong>3–5 working days</strong> to return to your original payment method.`,
       },
       {
         id: 'payments-2',
         title: 'Overcharge on my card',
-        iconKey: 'alert',
         subQuestion: 'Were you overcharged?',
         answer: `We apologise for any discrepancy in charges. Please contact our customer care team with your <strong>order number</strong> and details of the charge.<br><br>We will investigate immediately and issue a refund for any overcharge as quickly as possible.`,
         logos: ['visa', 'mastercard'],
@@ -171,14 +168,12 @@ export const categories = [
       {
         id: 'payments-2b',
         title: 'I was charged but my order didn\'t go through',
-        iconKey: 'alert',
         subQuestion: 'Did you get charged for a failed order?',
         answer: `This can happen when a payment is initially authorised but the order fails to complete. In most cases this is a <strong>pending charge</strong> and will drop off your account within <strong>3–5 business days</strong> without any action needed.<br><br><span class="sec">If the charge persists</span>If the charge has not cleared after 5 business days, please get in touch with our customer care team and include your <strong>order number</strong> and a <strong>screenshot of the charge</strong> so we can investigate promptly.`,
       },
       {
         id: 'payments-3',
         title: 'Buy Now, Pay Later',
-        iconKey: 'help',
         subQuestion: 'Having an issue with Buy Now, Pay Later?',
         answer: `We support several Buy Now, Pay Later options at checkout. If you are experiencing issues with a BNPL payment, we recommend <strong>contacting the provider directly</strong> as they manage the payment plan.<br><br>If you need further assistance, our team is happy to help.`,
         logos: ['klarna', 'afterpay'],
@@ -186,7 +181,6 @@ export const categories = [
       {
         id: 'payments-4',
         title: 'Refund',
-        iconKey: 'clock',
         subQuestion: 'Waiting on a refund?',
         answer: `Refunds are processed within <strong>3–5 working days</strong> of us receiving your returned item. The time it takes to appear in your account may vary depending on your bank or payment provider.<br><br>If it has been longer than <strong>7 working days</strong>, please contact us with your order number and we will look into this for you.`,
       },
@@ -202,7 +196,7 @@ export const categories = [
       {
         id: 'rewards-1',
         title: 'Redeeming Points',
-        iconKey: 'help',
+        iconKey: 'star',
         subQuestion: '',
         answer: `To redeem your points, click the Rewards section at the top left of our homepage. A widget will appear at the bottom where you can log in to your rewards account and convert points into a discount code for checkout.<br><br><strong>Important Info:</strong><ul><li>Minimum spend of $40 required.</li><li>Cannot be used with other discount codes.</li><li>Earn 10 points per $1 spent (limited to one order per week).</li><li>Receive 200 points per review (one review per order, every 7 days).</li><li>Points can also be earned for:<ul><li>Referring friends</li><li>Following us on Instagram and Facebook</li></ul></li><li>Minimum redemption is 1,000 points, redeemable in increments of 1,000 (each 1,000 points = $5 discount).</li></ul><br><strong>iPhone/Android Instructions:</strong><ul><li>Select Rewards from the menu.</li><li>Log in to your rewards account.</li><li>Tap the DFYNE logo to return to the homepage.</li><li>Re-select Rewards.</li><li>You should now see and be able to redeem your points.</li></ul><br><strong>Points Transfer Time</strong><br>Please allow 30 days for points to be credited after your purchase.`,
       },
@@ -218,28 +212,24 @@ export const categories = [
       {
         id: 'customs-1',
         title: '🇺🇸 USA',
-        iconKey: 'help',
         subQuestion: 'Ordering from the USA?',
         answer: `<span class="sec">Import Threshold</span>The threshold for bringing goods into the US from the UK is <strong>$800 USD</strong>.<br><br>Any orders with a value above this amount will be charged import fees.`,
       },
       {
         id: 'customs-2',
         title: '🇨🇦 Canada',
-        iconKey: 'help',
         subQuestion: 'Ordering from Canada?',
         answer: `As we are <strong>IOSS-registered</strong>, orders under the <strong>$20 CAD</strong> threshold will not incur any additional charges.<br><br><span class="sec">Above the threshold</span>If your order is above this value, customs duties will be charged at checkout. This should prevent additional charges as the order passes through customs clearance.<br><br>Please note this threshold is set by your local customs office and we are unable to alter the total value of any duties requested.`,
       },
       {
         id: 'customs-3',
         title: '🇪🇺 Europe',
-        iconKey: 'help',
         subQuestion: 'Ordering from Europe?',
         answer: `<span class="sec">Under €150</span>For all EU member countries, customers will <strong>not be charged customs fees</strong> on purchases under <strong>€150 EUR</strong>.<br><br><span class="sec">Over €150</span>Orders above this value will be subject to a fee at checkout, with no further payment required at the point of delivery.<br><br><span class="sec">Germany</span>Due to specific customs requirements, duties and taxes for orders over €150 will be charged <strong>at point of delivery</strong>, not at checkout.`,
       },
       {
         id: 'customs-4',
         title: 'All Other Regions',
-        iconKey: 'help',
         subQuestion: 'Ordering from another region?',
         answer: `DFYNE has no control over customs and import tax, and charges vary widely by country. Your local carrier will inform you of any additional duties if required.<br><br><span class="sec">Norway</span>Customs fees are now charged <strong>at checkout</strong>, rather than at the point of delivery.<br><br><span class="sec">All other regions</span>You may face customs charges issued by your local customs authority. You will be <strong>responsible for payment</strong> of any fees should there be any.`,
       },

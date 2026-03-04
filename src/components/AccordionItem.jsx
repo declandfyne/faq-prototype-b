@@ -21,6 +21,11 @@ const ICONS = {
       <circle cx="7.5" cy="11" r="0.75" fill="#1e1e1e"/>
     </svg>
   ),
+  star: (
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+      <path d="M7.5 1.5l1.7 3.44 3.8.55-2.75 2.68.65 3.79L7.5 10.2l-3.4 1.79.65-3.79L2 5.49l3.8-.55L7.5 1.5z" stroke="#1e1e1e" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  ),
 }
 
 const logoFiles = {

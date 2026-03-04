@@ -205,14 +205,14 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: 4,
-    background: '#111111',
+    background: '#fff',
   },
   heroTitle: {
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 800,
     fontSize: 21,
     letterSpacing: 0.5616,
-    color: '#fff',
+    color: '#000',
     lineHeight: 'normal',
   },
   heroBody: {
@@ -220,7 +220,7 @@ const styles = {
     fontWeight: 400,
     fontSize: 12,
     letterSpacing: 0.348,
-    color: 'rgba(255,255,255,0.65)',
+    color: '#555555',
     lineHeight: 1.35,
   },
   ctas: {

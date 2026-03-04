@@ -285,6 +285,9 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
             )}
           </div>
 
+          {/* Remaining fields — only shown after subject is selected */}
+          {form.subject && <div className="faq-section-enter" style={{ display: 'flex', flexDirection: 'column', gap: 27 }}>
+
           {/* First + Last Name */}
           <div style={styles.row}>
             <div style={styles.fieldHalf}>
@@ -569,6 +572,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
               )
             })()}
           </div>
+          </div>}
         </form>
       </div>
     </>
