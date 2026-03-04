@@ -286,7 +286,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
           </div>
 
           {/* Remaining fields — only shown after subject is selected */}
-          {form.subject && <div className="faq-section-enter" style={{ display: 'flex', flexDirection: 'column', gap: 27 }}>
+          {form.subject && <div className="faq-section-enter" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
 
           {/* First + Last Name */}
           <div style={styles.row}>
@@ -581,10 +581,10 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
 
 const styles = {
   wrap: {
-    padding: '0 16px 24px',
+    padding: '0 16px 16px',
     display: 'flex',
     flexDirection: 'column',
-    gap: 27,
+    gap: 16,
   },
   heading: {
     display: 'flex',
@@ -609,7 +609,7 @@ const styles = {
   form: {
     display: 'flex',
     flexDirection: 'column',
-    gap: 27,
+    gap: 16,
   },
   row: {
     display: 'flex',

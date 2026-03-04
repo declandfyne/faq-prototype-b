@@ -193,8 +193,8 @@ const styles = {
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
-    gap: 24,
-    paddingTop: 24,
+    gap: 16,
+    paddingTop: 16,
   },
   hero: {
     padding: '32px 16px 28px',
@@ -294,7 +294,7 @@ const styles = {
     lineHeight: 1.35,
   },
   gridWrap: {
-    padding: '40px 16px',
+    padding: '20px 16px',
     background: '#fff',
   },
   accordionWrap: {
