@@ -9,16 +9,78 @@ function stripHtml(html) {
   return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
+const STOP_WORDS = new Set([
+  'i', 'my', 'a', 'an', 'the', 'is', 'are', 'was', 'were', 'have', 'has', 'had',
+  'do', 'did', 'does', 'be', 'been', 'get', 'got', 'to', 'for', 'of', 'in', 'on',
+  'at', 'with', 'from', 'about', 'can', 'could', 'would', 'should', 'will', 'just',
+  'also', 'and', 'or', 'but', 'if', 'so', 'up', 'out', 'as', 'into', 'not', 'it',
+  'its', 'this', 'that', 'there', 'they', 'them', 'some', 'me', 'we', 'us', 'you',
+  'he', 'she', 'very', 'still', 'need', 'please', 'want', 'know', 'after', 'before',
+  'havent', 'hasnt', 'didnt', 'dont', 'cant', 'wont', 'wasnt', 'werent',
+])
+
+const SYNONYMS = {
+  arrived:   ['received', 'order not received'],
+  arrive:    ['received', 'order not received'],
+  delivered: ['received', 'delivery'],
+  deliver:   ['received', 'delivery'],
+  lost:      ['received', 'missing'],
+  gone:      ['received', 'missing'],
+  package:   ['order'],
+  parcel:    ['order'],
+  item:      ['order', 'product'],
+  broken:    ['faulty'],
+  broke:     ['faulty'],
+  damaged:   ['faulty'],
+  defective: ['faulty'],
+  working:   ['faulty'],
+  wrong:     ['wrong'],
+  incorrect: ['wrong'],
+  different: ['wrong'],
+  fit:       ['size', 'sizing'],
+  fits:      ['size', 'sizing'],
+  tight:     ['size', 'sizing'],
+  loose:     ['size', 'sizing'],
+  big:       ['size', 'sizing'],
+  charged:   ['overcharge'],
+  overcharged: ['overcharge'],
+  tax:       ['customs', 'duty'],
+  duties:    ['customs'],
+  import:    ['customs'],
+  tariff:    ['customs'],
+  fee:       ['customs', 'charge'],
+  fees:      ['customs', 'charge'],
+  stock:     ['restock'],
+  cancel:    ['cancelled'],
+  canceled:  ['cancelled'],
+  returning: ['return', 'refund'],
+  location:  ['address'],
+  klarna:    ['buy now pay later'],
+  afterpay:  ['buy now pay later'],
+  instalment:['buy now pay later'],
+  installment:['buy now pay later'],
+  point:     ['points', 'rewards'],
+  earn:      ['points', 'rewards'],
+  redeem:    ['points', 'rewards'],
+}
+
+function matchesTerm(term, haystack, words) {
+  if (haystack.includes(term)) return true
+  if (words.some((w) => w.startsWith(term) || term.startsWith(w))) return true
+  const syns = SYNONYMS[term] || []
+  return syns.some((s) => haystack.includes(s) || words.some((w) => w.startsWith(s)))
+}
+
 function getResults(query) {
-  const q = query.trim().toLowerCase()
+  const q = query.trim().toLowerCase().replace(/[''']/g, '')
   if (q.length < 2) return []
-  const terms = q.split(/\s+/).filter(Boolean)
+  const rawTerms = q.split(/\s+/).filter(Boolean)
+  const terms = rawTerms.filter((t) => !STOP_WORDS.has(t) && t.length >= 2)
+  const searchTerms = terms.length > 0 ? terms : rawTerms
   return allQuestions.filter((item) => {
     const haystack = `${item.title} ${item.subQuestion || ''} ${stripHtml(item.answer || '')}`.toLowerCase()
     const words = haystack.split(/\s+/)
-    return terms.every((term) =>
-      haystack.includes(term) || words.some((w) => w.startsWith(term) || term.startsWith(w))
-    )
+    return searchTerms.every((term) => matchesTerm(term, haystack, words))
   }).slice(0, 6)
 }
 
