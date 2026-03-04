@@ -174,7 +174,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     setQuestionAgentPrefilled(false)
   }
 
-  const title = category ? category.faqTitle : 'Need to contact us?'
+  const title = 'Contact Us'
   const subtitle = category
     ? `Get in touch and we'll sort out your ${category.label.toLowerCase()} query. We'll get back to you ASAP.`
     : "Get in touch and we'll sort you out. We'll get back to you ASAP."

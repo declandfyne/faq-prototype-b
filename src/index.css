@@ -91,6 +91,13 @@ input, textarea, select {
   display: none;
 }
 
+@media (min-width: 768px) {
+  .main-frame {
+    left: 250px !important;
+    right: 250px !important;
+  }
+}
+
 .accordion-answer-html ul {
   padding-left: 20px;
   margin: 4px 0;

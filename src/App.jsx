@@ -60,7 +60,7 @@ export default function App() {
 
   return (
     <div style={styles.page}>
-      <div ref={frameRef} style={styles.mobileFrame}>
+      <div ref={frameRef} style={styles.mobileFrame} className="main-frame">
         <div ref={headerRef}>
           <Header />
         </div>
