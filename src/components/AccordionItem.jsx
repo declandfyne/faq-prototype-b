@@ -3,6 +3,8 @@ import { useState } from 'react'
 const logoFiles = {
   klarna: '/klarnalogo.svg',
   afterpay: '/afterpaylogo.svg',
+  visa: '/visalogo.svg',
+  mastercard: '/mastercardlogo.svg',
 }
 
 export default function AccordionItem({ question, isOpen, onToggle, onChatClick }) {

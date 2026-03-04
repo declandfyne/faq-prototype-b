@@ -98,6 +98,7 @@ export const categories = [
         title: 'Overcharge on my card',
         subQuestion: 'Were you overcharged?',
         answer: `We apologise for any discrepancy in charges. Please contact our customer care team with your <strong>order number</strong> and details of the charge.<br><br>We will investigate immediately and issue a refund for any overcharge as quickly as possible.`,
+        logos: ['visa', 'mastercard'],
       },
       {
         id: 'payments-3',
