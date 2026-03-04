@@ -659,7 +659,7 @@ const styles = {
   },
   input: {
     border: '1px solid transparent',
-    borderRadius: 12,
+    borderRadius: 4,
     height: 52,
     padding: '0 16px',
     fontSize: 14,
@@ -674,7 +674,7 @@ const styles = {
   },
   select: {
     border: '1px solid transparent',
-    borderRadius: 12,
+    borderRadius: 4,
     height: 52,
     padding: '0 16px',
     fontSize: 14,
@@ -694,7 +694,7 @@ const styles = {
   },
   textarea: {
     border: '1px solid transparent',
-    borderRadius: 12,
+    borderRadius: 4,
     height: 120,
     padding: '14px 16px',
     fontSize: 14,

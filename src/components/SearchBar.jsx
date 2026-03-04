@@ -171,7 +171,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     border: '1px solid transparent',
-    borderRadius: 12,
+    borderRadius: 4,
     height: 52,
     padding: '0 16px',
     gap: 8,
