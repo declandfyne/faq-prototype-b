@@ -31,6 +31,13 @@ export default function Header() {
           </button>
         </div>
       </nav>
+
+      {/* Returns Banner */}
+      <img
+        src="/Returns Banner (1).jpg"
+        alt="Returns Banner"
+        style={styles.returnsBanner}
+      />
     </header>
   )
 }
@@ -107,5 +114,13 @@ const styles = {
     width: 45,
     height: 45,
     background: 'none',
+  },
+  returnsBanner: {
+    width: '100%',
+    height: 'auto',
+    display: 'block',
+    maxHeight: 220,
+    objectFit: 'cover',
+    objectPosition: 'center',
   },
 }
