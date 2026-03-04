@@ -116,7 +116,7 @@ export default function SearchBar({ onSelect }) {
 
   return (
     <div ref={wrapRef} style={styles.wrap}>
-      <div style={{ ...styles.inputWrap, borderColor: isFocused ? '#000' : '#d7d7d7' }}>
+      <div style={{ ...styles.inputWrap, borderColor: isFocused ? '#000' : 'transparent' }}>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={styles.searchIcon}>
           <circle cx="6" cy="6" r="4.5" stroke="#aaa" strokeWidth="1.4"/>
           <path d="M9.5 9.5l2.5 2.5" stroke="#aaa" strokeWidth="1.4" strokeLinecap="round"/>
@@ -170,12 +170,12 @@ const styles = {
   inputWrap: {
     display: 'flex',
     alignItems: 'center',
-    border: '1px solid #d7d7d7',
-    borderRadius: 8,
-    height: 40,
-    padding: '0 8px',
+    border: '1px solid transparent',
+    borderRadius: 12,
+    height: 52,
+    padding: '0 16px',
     gap: 8,
-    background: '#fff',
+    background: '#f5f5f5',
     transition: 'border-color 0.15s',
   },
   searchIcon: {
