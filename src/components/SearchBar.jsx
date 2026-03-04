@@ -1,0 +1,188 @@
+import { useState, useRef, useEffect } from 'react'
+import { categories } from '../data/faqData.js'
+
+const allQuestions = categories.flatMap((c) =>
+  c.questions.map((q) => ({ ...q, categoryId: c.id, categoryLabel: c.label }))
+)
+
+function stripHtml(html) {
+  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+function getResults(query) {
+  const q = query.trim().toLowerCase()
+  if (q.length < 2) return []
+  return allQuestions.filter((item) => {
+    const haystack = `${item.title} ${item.subQuestion || ''} ${stripHtml(item.answer || '')}`.toLowerCase()
+    return haystack.includes(q)
+  }).slice(0, 6)
+}
+
+export default function SearchBar({ onSelect }) {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const wrapRef = useRef(null)
+  const inputRef = useRef(null)
+
+  const results = getResults(query)
+  const showDropdown = open && query.trim().length >= 2
+
+  useEffect(() => {
+    function handleClick(e) {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('mousedown', handleClick)
+    return () => document.removeEventListener('mousedown', handleClick)
+  }, [])
+
+  function handleSelect(item) {
+    onSelect({ categoryId: item.categoryId, questionId: item.id })
+    setQuery('')
+    setOpen(false)
+  }
+
+  function clearSearch() {
+    setQuery('')
+    setOpen(false)
+    inputRef.current?.focus()
+  }
+
+  return (
+    <div ref={wrapRef} style={styles.wrap}>
+      <div style={styles.inputWrap}>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={styles.searchIcon}>
+          <circle cx="6" cy="6" r="4.5" stroke="#aaa" strokeWidth="1.4"/>
+          <path d="M9.5 9.5l2.5 2.5" stroke="#aaa" strokeWidth="1.4" strokeLinecap="round"/>
+        </svg>
+        <input
+          ref={inputRef}
+          value={query}
+          onChange={(e) => { setQuery(e.target.value); setOpen(true) }}
+          onFocus={() => setOpen(true)}
+          placeholder="Search FAQs…"
+          style={styles.input}
+          autoComplete="off"
+        />
+        {query && (
+          <button style={styles.clearBtn} onClick={clearSearch} type="button">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
+              <path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+          </button>
+        )}
+      </div>
+
+      {showDropdown && (
+        <div style={styles.dropdown}>
+          {results.length > 0 ? results.map((item) => (
+            <button
+              key={item.id}
+              style={styles.result}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => handleSelect(item)}
+              type="button"
+            >
+              <span style={styles.resultTitle}>{item.title}</span>
+              <span style={styles.resultCategory}>{item.categoryLabel}</span>
+            </button>
+          )) : (
+            <p style={styles.noResults}>No results for "{query.trim()}"</p>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+const styles = {
+  wrap: {
+    position: 'relative',
+    padding: '0 16px',
+  },
+  inputWrap: {
+    display: 'flex',
+    alignItems: 'center',
+    border: '1px solid #d7d7d7',
+    borderRadius: 5,
+    height: 40,
+    padding: '0 8px',
+    gap: 8,
+    background: '#fff',
+    transition: 'border-color 0.15s',
+  },
+  searchIcon: {
+    flexShrink: 0,
+  },
+  input: {
+    flex: 1,
+    border: 'none',
+    outline: 'none',
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 14,
+    letterSpacing: -0.154,
+    color: '#000',
+    background: 'transparent',
+  },
+  clearBtn: {
+    width: 18,
+    height: 18,
+    borderRadius: '50%',
+    background: '#e8e8e8',
+    border: 'none',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
+    padding: 0,
+    flexShrink: 0,
+  },
+  dropdown: {
+    position: 'absolute',
+    top: 'calc(100% + 4px)',
+    left: 16,
+    right: 16,
+    background: '#fff',
+    border: '1px solid #e2e2e2',
+    borderRadius: 8,
+    boxShadow: '0 4px 16px rgba(0,0,0,0.08)',
+    zIndex: 50,
+    overflow: 'hidden',
+  },
+  result: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    padding: '10px 14px',
+    background: 'none',
+    border: 'none',
+    borderBottom: '1px solid #f0f0f0',
+    cursor: 'pointer',
+    textAlign: 'left',
+    gap: 8,
+  },
+  resultTitle: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 12,
+    color: '#000',
+    flex: 1,
+  },
+  resultCategory: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 10,
+    color: 'rgba(0,0,0,0.4)',
+    flexShrink: 0,
+    letterSpacing: 0.2,
+  },
+  noResults: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 12,
+    color: 'rgba(0,0,0,0.45)',
+    padding: '12px 14px',
+    textAlign: 'center',
+  },
+}

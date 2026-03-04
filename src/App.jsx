@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import Header from './components/Header.jsx'
+import SearchBar from './components/SearchBar.jsx'
 import CategoryGrid from './components/CategoryGrid.jsx'
 import AccordionItem from './components/AccordionItem.jsx'
 import ContactForm from './components/ContactForm.jsx'
@@ -47,6 +48,12 @@ export default function App() {
     frameRef.current.scrollTo({ top: offset, behavior: 'smooth' })
   }
 
+  function handleSearchSelect({ categoryId, questionId }) {
+    setActiveCategoryId(categoryId)
+    setOpenQuestionId(questionId)
+    setTimeout(() => scrollToSection(faqSectionRef), 100)
+  }
+
   function scrollToForm() {
     if (!contactFormRef.current || !frameRef.current) return
     const frameTop = frameRef.current.getBoundingClientRect().top
@@ -91,6 +98,8 @@ export default function App() {
               CHAT TO US
             </button>
           </section>
+
+          <SearchBar onSelect={handleSearchSelect} />
 
           <div style={styles.divider} />
 
