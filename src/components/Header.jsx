@@ -5,15 +5,15 @@ const BAG_URL = 'https://www.figma.com/api/mcp/asset/f4644d01-f1f8-4d6b-9f29-63f
 
 export default function Header() {
   return (
-    <header style={styles.header}>
+    <header style={styles.header} className="site-header">
       {/* Top Banner */}
-      <div style={styles.banner}>
+      <div style={styles.banner} className="site-banner">
         <span style={styles.bannerCaption}>HASSLE-FREE RETURNS</span>
         <span style={styles.bannerBody}>100-day free returns*</span>
       </div>
 
       {/* Navigation Bar */}
-      <nav style={styles.nav}>
+      <nav style={styles.nav} className="site-nav">
         <button style={styles.menuBtn} aria-label="Menu">
           <img src={MENU_LINES_URL} alt="" style={{ width: 18, height: 14 }} />
         </button>

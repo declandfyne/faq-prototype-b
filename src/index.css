@@ -96,6 +96,32 @@ input, textarea, select {
     left: 250px !important;
     right: 250px !important;
   }
+
+  /* Header breaks out to full viewport width */
+  .site-header {
+    margin-left: -250px;
+    margin-right: -250px;
+    width: calc(100% + 500px);
+  }
+  .site-banner,
+  .site-nav {
+    padding-left: 266px !important;
+    padding-right: 266px !important;
+  }
+
+  /* CTA buttons side by side */
+  .cta-buttons {
+    flex-direction: row !important;
+  }
+  .cta-btn {
+    width: auto !important;
+    flex: 1;
+  }
+
+  /* Category grid 3 columns */
+  .category-grid {
+    grid-template-columns: 1fr 1fr 1fr !important;
+  }
 }
 
 .accordion-answer-html ul {

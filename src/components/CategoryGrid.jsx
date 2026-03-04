@@ -39,7 +39,7 @@ const categoryIcons = {
 
 export default function CategoryGrid({ categories, activeId, onSelect }) {
   return (
-    <div style={styles.grid}>
+    <div style={styles.grid} className="category-grid">
       {categories.map((cat) => {
         const isActive = cat.id === activeId
         const iconColor = isActive ? '#fff' : '#000'

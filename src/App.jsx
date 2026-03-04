@@ -83,15 +83,15 @@ export default function App() {
           </section>
 
           {/* CTA Buttons */}
-          <section style={styles.ctas}>
-            <button style={styles.btnPrimary} onClick={() => window.open('https://swap-os.com/', '_blank')}>
+          <section style={styles.ctas} className="cta-buttons">
+            <button style={styles.btnPrimary} className="cta-btn" onClick={() => window.open('https://swap-os.com/', '_blank')}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M1 4h9a4 4 0 0 1 0 8H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 <path d="M4 7L1 4l3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
               MAKE A RETURN
             </button>
-            <button style={styles.btnOutline} onClick={scrollToForm}>
+            <button style={styles.btnOutline} className="cta-btn" onClick={scrollToForm}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M14 8c0 3.314-2.686 6-6 6a5.97 5.97 0 0 1-3.071-.844L2 14l.844-2.929A5.97 5.97 0 0 1 2 8c0-3.314 2.686-6 6-6s6 2.686 6 6Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
               </svg>
@@ -170,12 +170,12 @@ const styles = {
   page: {
     position: 'fixed',
     inset: 0,
-    background: '#fff',
+    background: '#f5f5f5',
   },
   mobileFrame: {
     position: 'absolute',
     inset: 0,
-    background: '#fff',
+    background: '#f5f5f5',
     overflowY: 'auto',
     display: 'flex',
     flexDirection: 'column',
