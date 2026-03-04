@@ -59,6 +59,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     question: '',
   })
   const [touched, setTouched] = useState({})
+  const [activeField, setActiveField] = useState(null)
   const [agentPreference, setAgentPreference] = useState(null)
   const [showModal, setShowModal] = useState(false)
 
@@ -108,10 +109,19 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     !errors.agentPreference
 
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value })
+    let value = e.target.value
+    if (e.target.name === 'orderNumber') {
+      value = value.replace(/[^A-Z0-9]/g, '').toUpperCase()
+    }
+    setForm({ ...form, [e.target.name]: value })
+  }
+
+  function handleFocus(e) {
+    setActiveField(e.target.name)
   }
 
   function handleBlur(e) {
+    setActiveField(null)
     setTouched((prev) => ({ ...prev, [e.target.name]: true }))
   }
 
@@ -143,14 +153,18 @@ export default function ContactForm({ category, prefill, questions = [], highlig
 
   function fieldStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
+    const isActive = activeField === name
     const paddingRight = value.trim() !== '' ? 32 : 8
-    return { ...styles.input, borderColor: hasError ? '#e53e3e' : '#d7d7d7', paddingRight }
+    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : '#d7d7d7'
+    return { ...styles.input, borderColor, paddingRight }
   }
 
   function textareaStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
+    const isActive = activeField === name
     const paddingRight = value.trim() !== '' ? 32 : 8
-    return { ...styles.textarea, borderColor: hasError ? '#e53e3e' : '#d7d7d7', paddingRight }
+    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : '#d7d7d7'
+    return { ...styles.textarea, borderColor, paddingRight }
   }
 
   return (
@@ -194,11 +208,12 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 name="subject"
                 value={form.subject}
                 onChange={handleChange}
+                onFocus={handleFocus}
                 onBlur={handleBlur}
                 style={{
                   ...styles.select,
                   backgroundImage: 'none',
-                  borderColor: touched.subject && errors.subject ? '#e53e3e' : '#d7d7d7',
+                  borderColor: touched.subject && errors.subject ? '#e53e3e' : activeField === 'subject' ? '#000' : '#d7d7d7',
                   paddingRight: form.subject && !errors.subject ? 78 : form.subject ? 54 : 32,
                 }}
               >
@@ -233,6 +248,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                   name="firstName"
                   value={form.firstName}
                   onChange={handleChange}
+                  onFocus={handleFocus}
                   onBlur={handleBlur}
                   placeholder="Hannah"
                   style={fieldStyle('firstName', form.firstName)}
@@ -253,8 +269,10 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 name="lastName"
                 value={form.lastName}
                 onChange={handleChange}
+                onFocus={handleFocus}
+                onBlur={() => setActiveField(null)}
                 placeholder="Pearson"
-                style={styles.input}
+                style={{ ...styles.input, borderColor: activeField === 'lastName' ? '#000' : '#d7d7d7' }}
               />
             </div>
           </div>
@@ -271,6 +289,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 type="email"
                 value={form.email}
                 onChange={handleChange}
+                onFocus={handleFocus}
                 onBlur={handleBlur}
                 placeholder="hp@example.com"
                 style={fieldStyle('email', form.email)}
@@ -299,6 +318,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                   name="orderNumber"
                   value={form.orderNumber}
                   onChange={handleChange}
+                  onFocus={handleFocus}
                   onBlur={handleBlur}
                   placeholder="ABC12345678"
                   maxLength={11}
@@ -412,6 +432,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 name="question"
                 value={form.question}
                 onChange={handleChange}
+                onFocus={handleFocus}
                 onBlur={handleBlur}
                 placeholder="I need help with something"
                 style={textareaStyle('question', form.question)}
