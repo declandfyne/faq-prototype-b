@@ -298,11 +298,10 @@ const styles = {
     background: '#fff',
   },
   accordionWrap: {
-    padding: '0 16px',
+    padding: '0 16px 16px',
     display: 'flex',
     flexDirection: 'column',
-    gap: 0,
-    borderTop: '1px solid #e5e5e5',
+    gap: 10,
   },
   returnsBanner: {
     width: '100%',

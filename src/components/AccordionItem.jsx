@@ -116,7 +116,9 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
 const styles = {
   item: {
     background: '#fff',
-    borderBottom: '1px solid #e5e5e5',
+    border: '1px solid #e8e8e8',
+    borderRadius: 12,
+    overflow: 'hidden',
   },
   titleRow: {
     width: '100%',
