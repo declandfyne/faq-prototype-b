@@ -84,6 +84,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
     'How do I find my size?',
     'Redeeming Points',
     'Customs Issue',
+    'Something else',
   ]
   const showOrderNumber = !NO_ORDER_SUBJECTS.includes(form.subject)
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
@@ -268,6 +269,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                       </optgroup>
                     ))
                 }
+                <option value="Something else">Something else</option>
               </select>
               <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', display: 'flex', pointerEvents: 'none' }}>
                 <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
