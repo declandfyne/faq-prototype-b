@@ -50,12 +50,9 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
   }
 
   return (
-    <div style={open ? styles.itemOpen : styles.item}>
+    <div style={styles.item}>
       {/* Header row */}
       <button className="accordion-item-btn" style={styles.titleRow} onClick={onToggle} aria-expanded={open}>
-        {question.iconKey && ICONS[question.iconKey] && (
-          <span style={styles.headerIcon}>{ICONS[question.iconKey]}</span>
-        )}
         <div style={styles.titleGroup}>
           <span style={styles.titleText}>{question.title}</span>
           {question.headerSubtitle && (
@@ -107,15 +104,10 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
 
 const styles = {
   item: {
-    background: 'transparent',
-    borderBottom: '1px solid #e8e8e8',
-  },
-  itemOpen: {
     background: '#fff',
     border: '1px solid #e8e8e8',
-    borderRadius: 12,
+    borderRadius: 8,
     overflow: 'hidden',
-    margin: '4px 0',
   },
   titleRow: {
     width: '100%',

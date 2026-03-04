@@ -301,8 +301,7 @@ const styles = {
     padding: '0 16px 16px',
     display: 'flex',
     flexDirection: 'column',
-    gap: 0,
-    borderTop: '1px solid #e8e8e8',
+    gap: 8,
   },
   returnsBanner: {
     width: '100%',
