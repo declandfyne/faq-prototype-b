@@ -84,13 +84,17 @@ export default function App() {
         <main style={styles.main}>
           <SearchBar onSelect={handleSearchSelect} />
 
-          {/* CTA Buttons */}
-          <section style={styles.ctas} className="cta-buttons">
+          {/* Heading + body */}
+          <section style={styles.ctas}>
             <p style={styles.heroTitle}>How can we help?</p>
             <p style={styles.heroBody}>
               We pride ourselves in the customer service we provide. If there is
               anything at all you need help with. Get in touch.
             </p>
+          </section>
+
+          {/* CTA Buttons */}
+          <section style={styles.ctaBtns} className="cta-buttons">
             <button style={styles.btnPrimary} className="cta-btn" onClick={() => window.open('https://swap-os.com/', '_blank')}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M1 4h9a4 4 0 0 1 0 8H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -215,6 +219,12 @@ const styles = {
     lineHeight: 1.35,
   },
   ctas: {
+    padding: '0 16px',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 6,
+  },
+  ctaBtns: {
     padding: '0 16px',
     display: 'flex',
     flexDirection: 'column',
