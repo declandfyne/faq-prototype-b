@@ -88,6 +88,13 @@ export const categories = [
     faqSubtitle: 'We pride ourselves in the customer service we provide. If there is anything at all you need help with, get in touch. You might find your answer below in these common questions.',
     questions: [
       {
+        id: 'payments-0',
+        title: 'Accepted Payment Methods',
+        subQuestion: 'What payment methods do we accept?',
+        answer: `We accept a wide range of payment methods to make checkout as easy as possible.<br><br><span class="sec">Cards</span><ul><li>Visa</li><li>Mastercard</li><li>American Express</li></ul><span class="sec">Buy Now, Pay Later</span><ul><li>Klarna</li><li>Afterpay</li></ul>`,
+        logos: ['visa', 'mastercard', 'amex', 'klarna', 'afterpay'],
+      },
+      {
         id: 'payments-1',
         title: 'Cancelled Payment',
         subQuestion: 'Did a payment get cancelled?',
@@ -99,6 +106,12 @@ export const categories = [
         subQuestion: 'Were you overcharged?',
         answer: `We apologise for any discrepancy in charges. Please contact our customer care team with your <strong>order number</strong> and details of the charge.<br><br>We will investigate immediately and issue a refund for any overcharge as quickly as possible.`,
         logos: ['visa', 'mastercard'],
+      },
+      {
+        id: 'payments-2b',
+        title: 'I was charged but my order didn\'t go through',
+        subQuestion: 'Did you get charged for a failed order?',
+        answer: `This can happen when a payment is initially authorised but the order fails to complete. In most cases this is a <strong>pending charge</strong> and will drop off your account within <strong>3–5 business days</strong> without any action needed.<br><br><span class="sec">If the charge persists</span>If the charge has not cleared after 5 business days, please get in touch with our customer care team and include your <strong>order number</strong> and a <strong>screenshot of the charge</strong> so we can investigate promptly.`,
       },
       {
         id: 'payments-3',

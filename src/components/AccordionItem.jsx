@@ -5,6 +5,7 @@ const logoFiles = {
   afterpay: '/afterpaylogo.svg',
   visa: '/visalogo.svg',
   mastercard: '/mastercardlogo.svg',
+  amex: '/amexlogo.svg',
 }
 
 export default function AccordionItem({ question, isOpen, onToggle, onChatClick }) {
