@@ -42,12 +42,6 @@ const GreenCheck = () => (
   </svg>
 )
 
-const CheckIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="9" cy="9" r="9" fill="#c8c8c8"/>
-    <path d="M5 9l3 3 5-5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-)
 
 export default function ContactForm({ category, prefill, questions = [], highlighted }) {
   const [form, setForm] = useState({
@@ -81,10 +75,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     'I have a question about a product',
     'How do I find my size?',
     'Redeeming Points',
-    '🇺🇸 USA',
-    '🇨🇦 Canada',
-    '🇪🇺 Europe',
-    'All Other Regions',
+    'Customs Issue',
   ]
   const showOrderNumber = !NO_ORDER_SUBJECTS.includes(form.subject)
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
@@ -93,17 +84,20 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     : null
   const showAgentPicker = matchedRecord !== null
   const previousAgent = matchedRecord ? matchedRecord.agent : null
+  const agentPrefillText = previousAgent ? `Give ${previousAgent} as much information as possible.` : null
 
   useEffect(() => {
-    if (previousAgent) {
-      const agentPrefill = `${previousAgent} can help you with whatever you are needing help with, give ${previousAgent} as much information as possible.`
-      setForm(prev => ({ ...prev, question: prev.question === '' || questionAgentPrefilled ? agentPrefill : prev.question }))
+    if (previousAgent && agentPrefillText) {
+      setForm(prev => ({ ...prev, question: prev.question === '' || questionAgentPrefilled ? agentPrefillText : prev.question }))
       setQuestionAgentPrefilled(true)
     } else if (questionAgentPrefilled) {
       setForm(prev => ({ ...prev, question: '' }))
       setQuestionAgentPrefilled(false)
     }
   }, [previousAgent]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const REQUIRED_ATTACHMENT_SUBJECTS = ['My product is faulty', 'Wrong Order']
+  const requiresAttachment = REQUIRED_ATTACHMENT_SUBJECTS.includes(form.subject)
 
   const errors = {
     subject: validateField('subject', form.subject, showOrderNumber),
@@ -112,6 +106,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     orderNumber: validateField('orderNumber', form.orderNumber, showOrderNumber),
     question: validateField('question', form.question, showOrderNumber),
     agentPreference: showAgentPicker && agentPreference === null ? 'Please choose who you would like to speak with' : '',
+    attachments: requiresAttachment && attachments.length === 0 ? 'Please attach at least one image or file showing the fault' : '',
   }
 
   const isFormValid =
@@ -120,7 +115,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     !errors.email &&
     !errors.orderNumber &&
     !errors.question &&
-    !errors.agentPreference
+    !errors.agentPreference &&
+    !errors.attachments
 
   function handleChange(e) {
     let value = e.target.value
@@ -132,6 +128,10 @@ export default function ContactForm({ category, prefill, questions = [], highlig
 
   function handleFocus(e) {
     setActiveField(e.target.name)
+    if (e.target.name === 'question' && questionAgentPrefilled && agentPrefillText && form.question === agentPrefillText) {
+      setForm(prev => ({ ...prev, question: '' }))
+      setQuestionAgentPrefilled(false)
+    }
   }
 
   function handleBlur(e) {
@@ -158,7 +158,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     e.preventDefault()
     if (!isFormValid) {
       setSubmitAttempted(true)
-      setTouched({ subject: true, firstName: true, email: true, orderNumber: true, question: true, agentPreference: true })
+      setTouched({ subject: true, firstName: true, email: true, orderNumber: true, question: true, agentPreference: true, attachments: true })
       return
     }
     setShowModal(true)
@@ -192,7 +192,8 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     const isActive = activeField === name
     const paddingRight = value.trim() !== '' ? 32 : 8
     const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : '#d7d7d7'
-    return { ...styles.textarea, borderColor, paddingRight }
+    const isPrefill = name === 'question' && questionAgentPrefilled && value === agentPrefillText
+    return { ...styles.textarea, borderColor, paddingRight, color: isPrefill ? '#767676' : '#000' }
   }
 
   return (
@@ -478,19 +479,28 @@ export default function ContactForm({ category, prefill, questions = [], highlig
 
             {/* Attachments */}
             <div style={styles.attachArea}>
-              <label style={styles.attachBtn}>
+              <label style={{
+                ...styles.attachBtn,
+                borderColor: touched.attachments && errors.attachments ? '#e53e3e' : '#d7d7d7',
+              }}>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12.5 6.5l-5.5 5.5a3.5 3.5 0 0 1-4.95-4.95l5.5-5.5a2 2 0 0 1 2.83 2.83l-5.5 5.5a.5.5 0 0 1-.71-.71l5.5-5.5" stroke="#000" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-                Attach files
+                {requiresAttachment ? 'Attach files (required)' : 'Attach files'}
                 <input
                   type="file"
                   multiple
                   accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"
-                  onChange={handleAttachmentAdd}
+                  onChange={(e) => {
+                    handleAttachmentAdd(e)
+                    setTouched(prev => ({ ...prev, attachments: true }))
+                  }}
                   style={{ display: 'none' }}
                 />
               </label>
+              {touched.attachments && errors.attachments && (
+                <p style={styles.errorMsg}>{errors.attachments}</p>
+              )}
               {attachments.length > 0 && (
                 <div style={styles.attachList}>
                   {attachments.map((file, i) => (
@@ -530,6 +540,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 showOrderNumber && errors.orderNumber && 'order number',
                 errors.question && 'your message',
                 showAgentPicker && errors.agentPreference && 'agent preference',
+                requiresAttachment && errors.attachments && 'attachment',
               ].filter(Boolean)
               return (
                 <p style={styles.submitError}>

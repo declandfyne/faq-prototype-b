@@ -17,9 +17,23 @@ export default function App() {
   const headerRef = useRef(null)
 
   const activeCategory = categories.find((c) => c.id === activeCategoryId)
+
+  const CUSTOMS_SUBJECTS = ['🇺🇸 USA', '🇨🇦 Canada', '🇪🇺 Europe', 'All Other Regions']
+  function consolidateForForm(questions) {
+    let added = false
+    return questions.reduce((acc, q) => {
+      if (CUSTOMS_SUBJECTS.includes(q.title)) {
+        if (!added) { acc.push({ ...q, id: 'customs-consolidated', title: 'Customs Issue' }); added = true }
+      } else {
+        acc.push(q)
+      }
+      return acc
+    }, [])
+  }
+
   const formQuestions = activeCategory
-    ? activeCategory.questions
-    : categories.flatMap((c) => c.questions)
+    ? consolidateForForm(activeCategory.questions)
+    : categories.flatMap((c) => consolidateForForm(c.questions))
 
   function getHeaderHeight() {
     return headerRef.current ? headerRef.current.offsetHeight : 0
