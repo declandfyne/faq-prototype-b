@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 // Mock customer records for prototype demo
 const ORDER_RECORDS = [
@@ -43,7 +43,7 @@ const GreenCheck = () => (
 )
 
 
-export default function ContactForm({ category, prefill, questions = [], highlighted }) {
+export default function ContactForm({ category, prefill, questions = [], highlighted, focusSubject }) {
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
@@ -59,6 +59,14 @@ export default function ContactForm({ category, prefill, questions = [], highlig
   const [attachments, setAttachments] = useState([])
   const [submitAttempted, setSubmitAttempted] = useState(false)
   const [questionAgentPrefilled, setQuestionAgentPrefilled] = useState(false)
+  const subjectRef = useRef(null)
+
+  useEffect(() => {
+    if (focusSubject) {
+      setActiveField('subject')
+      subjectRef.current?.focus()
+    }
+  }, [focusSubject])
 
   useEffect(() => {
     if (prefill?.subject) {
@@ -234,6 +242,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             </label>
             <div style={{ position: 'relative' }}>
               <select
+                ref={subjectRef}
                 name="subject"
                 value={form.subject}
                 onChange={handleChange}

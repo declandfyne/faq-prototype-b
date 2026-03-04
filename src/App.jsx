@@ -12,6 +12,7 @@ export default function App() {
   const [openQuestionId, setOpenQuestionId] = useState(null)
   const [formPrefill, setFormPrefill] = useState(null)
   const [formHighlighted, setFormHighlighted] = useState(false)
+  const [formFocusSubject, setFormFocusSubject] = useState(0)
   const contactFormRef = useRef(null)
   const faqSectionRef = useRef(null)
   const frameRef = useRef(null)
@@ -63,6 +64,7 @@ export default function App() {
     setFormHighlighted(false)
     setTimeout(() => setFormHighlighted(true), 400)
     setTimeout(() => setFormHighlighted(false), 1100)
+    setTimeout(() => setFormFocusSubject((n) => n + 1), 500)
   }
 
   return (
@@ -71,13 +73,14 @@ export default function App() {
         <Header />
       </div>
 
-      <div ref={frameRef} style={styles.mobileFrame} className="main-frame">
+      <div ref={frameRef} style={styles.outerScroll}>
         <img
           src="/Returns Banner (1).jpg"
           alt="Returns Banner"
           className="returns-banner"
           style={styles.returnsBanner}
         />
+        <div style={styles.innerFrame} className="main-frame">
         <main style={styles.main}>
           {/* Hero */}
           <section style={styles.hero}>
@@ -160,13 +163,14 @@ export default function App() {
 
           {/* Contact Form — always visible, copy adapts to selected category */}
           <div ref={contactFormRef}>
-            <ContactForm category={activeCategory} prefill={formPrefill} questions={formQuestions} highlighted={formHighlighted} />
+            <ContactForm category={activeCategory} prefill={formPrefill} questions={formQuestions} highlighted={formHighlighted} focusSubject={formFocusSubject} />
           </div>
 
           <div style={styles.divider} />
         </main>
 
         <Footer />
+        </div>
       </div>
     </div>
   )
@@ -181,12 +185,15 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
   },
-  mobileFrame: {
+  outerScroll: {
     flex: 1,
-    background: '#fff',
     overflowY: 'auto',
+    background: '#fff',
+  },
+  innerFrame: {
     display: 'flex',
     flexDirection: 'column',
+    background: '#fff',
   },
   main: {
     flex: 1,
