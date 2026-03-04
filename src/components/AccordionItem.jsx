@@ -1,5 +1,28 @@
 import { useState } from 'react'
 
+const ICONS = {
+  alert: (
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+      <path d="M7.5 1.5L1 13.5h13L7.5 1.5z" stroke="#1e1e1e" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M7.5 6v3.5" stroke="#1e1e1e" strokeWidth="1.3" strokeLinecap="round"/>
+      <circle cx="7.5" cy="11" r="0.75" fill="#1e1e1e"/>
+    </svg>
+  ),
+  clock: (
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+      <circle cx="7.5" cy="7.5" r="6" stroke="#1e1e1e" strokeWidth="1.3"/>
+      <path d="M7.5 4.5V7.5l2 1.5" stroke="#1e1e1e" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  ),
+  help: (
+    <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+      <circle cx="7.5" cy="7.5" r="6" stroke="#1e1e1e" strokeWidth="1.3"/>
+      <path d="M5.75 5.75a1.75 1.75 0 1 1 2.5 1.6c-.4.18-.75.57-.75 1.15V9.5" stroke="#1e1e1e" strokeWidth="1.3" strokeLinecap="round"/>
+      <circle cx="7.5" cy="11" r="0.75" fill="#1e1e1e"/>
+    </svg>
+  ),
+}
+
 const logoFiles = {
   klarna: '/klarnalogo.svg',
   afterpay: '/afterpaylogo.svg',
@@ -30,7 +53,15 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
     >
       {/* Header row */}
       <button style={styles.titleRow} onClick={onToggle} aria-expanded={open}>
-        <span style={styles.titleText}>{question.title}</span>
+        {question.iconKey && ICONS[question.iconKey] && (
+          <span style={styles.headerIcon}>{ICONS[question.iconKey]}</span>
+        )}
+        <div style={styles.titleGroup}>
+          <span style={styles.titleText}>{question.title}</span>
+          {question.headerSubtitle && (
+            <span style={styles.headerSubtitle}>{question.headerSubtitle}</span>
+          )}
+        </div>
         {question.logos && (
           <div style={styles.headerLogos}>
             {question.logos.map((logo) => logoFiles[logo] && (
@@ -39,8 +70,8 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
           </div>
         )}
         <svg
-          width="20"
-          height="20"
+          width="16"
+          height="16"
           viewBox="0 0 20 20"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -50,7 +81,7 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
             transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
           }}
         >
-          <path d="M5 7.5L10 12.5L15 7.5" stroke="#1e1e1e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M5 7.5L10 12.5L15 7.5" stroke="#999" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
@@ -101,6 +132,13 @@ const styles = {
     cursor: 'pointer',
     minHeight: 40,
   },
+  titleGroup: {
+    flex: 1,
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 2,
+    textAlign: 'left',
+  },
   titleText: {
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
@@ -108,8 +146,19 @@ const styles = {
     letterSpacing: 0.168,
     lineHeight: 1.4,
     color: '#1e1e1e',
-    textAlign: 'left',
-    flex: 1,
+  },
+  headerIcon: {
+    display: 'flex',
+    alignItems: 'center',
+    flexShrink: 0,
+  },
+  headerSubtitle: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 11,
+    letterSpacing: 0.18,
+    lineHeight: 1.3,
+    color: 'rgba(0,0,0,0.45)',
   },
   headerLogos: {
     display: 'flex',

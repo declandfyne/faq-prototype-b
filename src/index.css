@@ -124,6 +124,15 @@ input, textarea, select {
   }
 }
 
+/* Remove blue browser focus ring from category cards; keep keyboard outline */
+.category-grid button:focus {
+  outline: none;
+}
+.category-grid button:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
 .accordion-answer-html ul {
   padding-left: 20px;
   margin: 4px 0;
