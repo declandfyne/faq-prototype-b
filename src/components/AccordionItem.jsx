@@ -45,12 +45,7 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
   }
 
   return (
-    <div
-      style={{
-        ...styles.item,
-        borderColor: open ? 'rgb(182 182 182)' : '#e2e2e2',
-      }}
-    >
+    <div style={styles.item}>
       {/* Header row */}
       <button style={styles.titleRow} onClick={onToggle} aria-expanded={open}>
         {question.iconKey && ICONS[question.iconKey] && (
@@ -70,8 +65,8 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
           </div>
         )}
         <svg
-          width="16"
-          height="16"
+          width="12"
+          height="12"
           viewBox="0 0 20 20"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -116,10 +111,7 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
 const styles = {
   item: {
     background: '#fff',
-    border: '1px solid #e2e2e2',
-    borderRadius: 4,
-    overflow: 'hidden',
-    transition: 'border-color 0.2s',
+    borderBottom: '1px solid #e5e5e5',
   },
   titleRow: {
     width: '100%',
@@ -158,7 +150,7 @@ const styles = {
     fontSize: 11,
     letterSpacing: 0.18,
     lineHeight: 1.3,
-    color: 'rgba(0,0,0,0.45)',
+    color: '#888888',
   },
   headerLogos: {
     display: 'flex',
@@ -192,11 +184,11 @@ const styles = {
     fontSize: 12,
     lineHeight: 1.4,
     letterSpacing: 0.18,
-    color: '#1e1e1e',
+    color: '#555555',
   },
   chatBtn: {
     border: '1px solid #000',
-    borderRadius: 62,
+    borderRadius: 2,
     height: 34,
     padding: '4px 8px',
     width: '100%',
@@ -204,7 +196,7 @@ const styles = {
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
     fontSize: 10,
-    letterSpacing: 0.29,
+    letterSpacing: '0.12em',
     color: '#000',
     cursor: 'pointer',
     marginTop: 4,

@@ -76,8 +76,8 @@ const styles = {
     width: '100%',
   },
   card: {
-    border: '1px solid #000',
-    borderRadius: 8,
+    border: '1.5px solid #111111',
+    borderRadius: 2,
     height: 120,
     display: 'flex',
     flexDirection: 'column',

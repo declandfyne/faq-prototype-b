@@ -112,8 +112,7 @@ export default function App() {
 
           {/* Category section */}
           <section style={styles.section}>
-            <p style={styles.sectionTitle}>Here are our most frequently asked questions</p>
-            <p style={styles.sectionBody}>Find answers to common questions.</p>
+            <p style={{ ...styles.sectionTitle, letterSpacing: '0.15em', fontSize: 15, fontWeight: 700 }}>FREQUENTLY ASKED</p>
           </section>
 
           <SearchBar onSelect={handleSearchSelect} />
@@ -202,17 +201,18 @@ const styles = {
     gap: 24,
   },
   hero: {
-    padding: '24px 16px 0',
+    padding: '32px 16px 28px',
     display: 'flex',
     flexDirection: 'column',
     gap: 4,
+    background: '#111111',
   },
   heroTitle: {
     fontFamily: 'Raleway, sans-serif',
-    fontWeight: 600,
+    fontWeight: 800,
     fontSize: 21,
     letterSpacing: 0.5616,
-    color: '#000',
+    color: '#fff',
     lineHeight: 'normal',
   },
   heroBody: {
@@ -220,7 +220,7 @@ const styles = {
     fontWeight: 400,
     fontSize: 12,
     letterSpacing: 0.348,
-    color: 'rgba(46,24,20,0.62)',
+    color: 'rgba(255,255,255,0.65)',
     lineHeight: 1.35,
   },
   ctas: {
@@ -232,14 +232,14 @@ const styles = {
   btnPrimary: {
     background: '#000',
     border: '1px solid #2a2929',
-    borderRadius: 80,
+    borderRadius: 2,
     height: 40,
     width: '100%',
     color: '#fff',
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
     fontSize: 10,
-    letterSpacing: 0.312,
+    letterSpacing: '0.12em',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -249,14 +249,14 @@ const styles = {
   btnOutline: {
     background: '#fff',
     border: '1px solid #2a2929',
-    borderRadius: 80,
+    borderRadius: 2,
     height: 40,
     width: '100%',
     color: '#000',
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
     fontSize: 10,
-    letterSpacing: 0.312,
+    letterSpacing: '0.12em',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -277,7 +277,7 @@ const styles = {
   },
   sectionTitle: {
     fontFamily: 'Raleway, sans-serif',
-    fontWeight: 600,
+    fontWeight: 800,
     fontSize: 18,
     letterSpacing: 0.5616,
     color: '#000',
@@ -288,17 +288,19 @@ const styles = {
     fontWeight: 400,
     fontSize: 12,
     letterSpacing: 0.18,
-    color: 'rgba(46,24,20,0.62)',
+    color: '#555555',
     lineHeight: 1.35,
   },
   gridWrap: {
-    padding: '0 16px',
+    padding: '40px 16px',
+    background: '#f8f8f8',
   },
   accordionWrap: {
     padding: '0 16px',
     display: 'flex',
     flexDirection: 'column',
-    gap: 8,
+    gap: 0,
+    borderTop: '1px solid #e5e5e5',
   },
   returnsBanner: {
     width: '100%',
