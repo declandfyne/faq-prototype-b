@@ -191,16 +191,16 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
   function fieldStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
     const isActive = activeField === name
-    const paddingRight = value.trim() !== '' ? 32 : 8
-    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : '#d7d7d7'
+    const paddingRight = value.trim() !== '' ? 32 : 16
+    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : 'transparent'
     return { ...styles.input, borderColor, paddingRight }
   }
 
   function textareaStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
     const isActive = activeField === name
-    const paddingRight = value.trim() !== '' ? 32 : 8
-    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : '#d7d7d7'
+    const paddingRight = value.trim() !== '' ? 32 : 16
+    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : 'transparent'
     const isPrefill = name === 'question' && questionAgentPrefilled && value === agentPrefillText
     return { ...styles.textarea, borderColor, paddingRight, color: isPrefill ? '#767676' : '#000' }
   }
@@ -252,7 +252,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 style={{
                   ...styles.select,
                   backgroundImage: 'none',
-                  borderColor: touched.subject && errors.subject ? '#e53e3e' : activeField === 'subject' ? '#000' : '#d7d7d7',
+                  borderColor: touched.subject && errors.subject ? '#e53e3e' : activeField === 'subject' ? '#000' : 'transparent',
                   paddingRight: form.subject && !errors.subject ? 78 : form.subject ? 54 : 32,
                 }}
               >
@@ -324,7 +324,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 onFocus={handleFocus}
                 onBlur={() => setActiveField(null)}
                 placeholder="Pearson"
-                style={{ ...styles.input, borderColor: activeField === 'lastName' ? '#000' : '#d7d7d7' }}
+                style={{ ...styles.input, borderColor: activeField === 'lastName' ? '#000' : 'transparent' }}
               />
             </div>
           </div>
@@ -620,21 +620,21 @@ const styles = {
   field: {
     display: 'flex',
     flexDirection: 'column',
-    gap: 8,
+    gap: 10,
   },
   fieldHalf: {
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
-    gap: 8,
+    gap: 10,
   },
   label: {
     fontFamily: 'Raleway, sans-serif',
-    fontWeight: 600,
-    fontSize: 10,
-    letterSpacing: -0.11,
+    fontWeight: 800,
+    fontSize: 15,
+    letterSpacing: 0.2,
     color: '#000',
-    lineHeight: 1.5,
+    lineHeight: 1.3,
   },
   hint: {
     fontWeight: 400,
@@ -658,51 +658,51 @@ const styles = {
     lineHeight: 1.4,
   },
   input: {
-    border: '1px solid #d7d7d7',
-    borderRadius: 8,
-    height: 40,
-    padding: '0 8px',
+    border: '1px solid transparent',
+    borderRadius: 12,
+    height: 52,
+    padding: '0 16px',
     fontSize: 14,
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 400,
     letterSpacing: -0.154,
     color: '#000',
-    background: '#fff',
+    background: '#f5f5f5',
     width: '100%',
     outline: 'none',
     transition: 'border-color 0.15s',
   },
   select: {
-    border: '1px solid #d7d7d7',
-    borderRadius: 8,
-    height: 40,
-    padding: '0 8px',
+    border: '1px solid transparent',
+    borderRadius: 12,
+    height: 52,
+    padding: '0 16px',
     fontSize: 14,
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 400,
     letterSpacing: -0.154,
     color: '#000',
-    background: '#fff',
+    background: '#f5f5f5',
     width: '100%',
     outline: 'none',
     appearance: 'none',
     backgroundImage: `url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23000' strokeWidth='1.5' strokeLinecap='round' strokeLinejoin='round'/%3E%3C/svg%3E")`,
     backgroundRepeat: 'no-repeat',
-    backgroundPosition: 'right 12px center',
-    paddingRight: 32,
+    backgroundPosition: 'right 16px center',
+    paddingRight: 40,
     cursor: 'pointer',
   },
   textarea: {
-    border: '1px solid #d7d7d7',
-    borderRadius: 8,
-    height: 111,
-    padding: '8px',
+    border: '1px solid transparent',
+    borderRadius: 12,
+    height: 120,
+    padding: '14px 16px',
     fontSize: 14,
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 400,
     letterSpacing: -0.154,
     color: '#000',
-    background: '#fff',
+    background: '#f5f5f5',
     width: '100%',
     resize: 'vertical',
     outline: 'none',
