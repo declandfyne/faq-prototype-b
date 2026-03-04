@@ -67,11 +67,11 @@ export default function App() {
 
   return (
     <div style={styles.page}>
-      <div ref={frameRef} style={styles.mobileFrame} className="main-frame">
-        <div ref={headerRef}>
-          <Header />
-        </div>
+      <div ref={headerRef}>
+        <Header />
+      </div>
 
+      <div ref={frameRef} style={styles.mobileFrame} className="main-frame">
         <main style={styles.main}>
           {/* Hero */}
           <section style={styles.hero}>
@@ -164,6 +164,7 @@ export default function App() {
       </div>
     </div>
   )
+
 }
 
 const styles = {
@@ -171,10 +172,11 @@ const styles = {
     position: 'fixed',
     inset: 0,
     background: '#f5f5f5',
+    display: 'flex',
+    flexDirection: 'column',
   },
   mobileFrame: {
-    position: 'absolute',
-    inset: 0,
+    flex: 1,
     background: '#f5f5f5',
     overflowY: 'auto',
     display: 'flex',

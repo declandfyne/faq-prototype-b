@@ -12,9 +12,13 @@ function stripHtml(html) {
 function getResults(query) {
   const q = query.trim().toLowerCase()
   if (q.length < 2) return []
+  const terms = q.split(/\s+/).filter(Boolean)
   return allQuestions.filter((item) => {
     const haystack = `${item.title} ${item.subQuestion || ''} ${stripHtml(item.answer || '')}`.toLowerCase()
-    return haystack.includes(q)
+    const words = haystack.split(/\s+/)
+    return terms.every((term) =>
+      haystack.includes(term) || words.some((w) => w.startsWith(term) || term.startsWith(w))
+    )
   }).slice(0, 6)
 }
 

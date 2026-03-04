@@ -22,7 +22,7 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
     <div
       style={{
         ...styles.item,
-        borderColor: open ? '#464646' : '#e2e2e2',
+        borderColor: open ? 'rgb(182 182 182)' : '#e2e2e2',
       }}
     >
       {/* Header row */}
