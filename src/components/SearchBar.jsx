@@ -127,7 +127,7 @@ export default function SearchBar({ onSelect }) {
           onChange={(e) => { setQuery(e.target.value); setOpen(true) }}
           onFocus={() => { setOpen(true); setIsFocused(true) }}
           onBlur={() => setIsFocused(false)}
-          placeholder="What do you need help with?"
+          placeholder="Search for questions and issues"
           style={styles.input}
           autoComplete="off"
         />

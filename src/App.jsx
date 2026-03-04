@@ -91,6 +91,8 @@ export default function App() {
             </p>
           </section>
 
+          <SearchBar onSelect={handleSearchSelect} />
+
           {/* CTA Buttons */}
           <section style={styles.ctas} className="cta-buttons">
             <button style={styles.btnPrimary} className="cta-btn" onClick={() => window.open('https://swap-os.com/', '_blank')}>
@@ -109,13 +111,6 @@ export default function App() {
           </section>
 
           <div style={styles.divider} />
-
-          {/* Category section */}
-          <section style={styles.section}>
-            <p style={{ ...styles.sectionTitle, letterSpacing: '0.08em', fontSize: 15, fontWeight: 700 }}>FREQUENTLY ASKED</p>
-          </section>
-
-          <SearchBar onSelect={handleSearchSelect} />
 
           {/* Category grid */}
           <section style={styles.gridWrap}>
@@ -293,7 +288,7 @@ const styles = {
   },
   gridWrap: {
     padding: '40px 16px',
-    background: '#f8f8f8',
+    background: '#fff',
   },
   accordionWrap: {
     padding: '0 16px',
