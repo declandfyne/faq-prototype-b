@@ -84,7 +84,6 @@ export default function App() {
         <main style={styles.main}>
           {/* Hero */}
           <section style={styles.hero}>
-            <p style={styles.heroTitle}>Let us help you.</p>
             <p style={styles.heroBody}>
               We pride ourselves in the customer service we provide. If there is
               anything at all you need help with. Get in touch.
@@ -95,6 +94,7 @@ export default function App() {
 
           {/* CTA Buttons */}
           <section style={styles.ctas} className="cta-buttons">
+            <p style={styles.heroTitle}>How can we help?</p>
             <button style={styles.btnPrimary} className="cta-btn" onClick={() => window.open('https://swap-os.com/', '_blank')}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M1 4h9a4 4 0 0 1 0 8H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -226,7 +226,7 @@ const styles = {
   },
   btnPrimary: {
     background: '#000',
-    border: '1px solid #2a2929',
+    border: '1px solid #000',
     borderRadius: 50,
     height: 40,
     width: '100%',
@@ -243,7 +243,7 @@ const styles = {
   },
   btnOutline: {
     background: '#fff',
-    border: '1px solid #2a2929',
+    border: '1px solid #000',
     borderRadius: 50,
     height: 40,
     width: '100%',
