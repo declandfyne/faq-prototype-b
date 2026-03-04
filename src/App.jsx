@@ -33,9 +33,9 @@ export default function App() {
     }, [])
   }
 
-  const formQuestions = activeCategory
-    ? consolidateForForm(activeCategory.questions)
-    : categories.flatMap((c) => consolidateForForm(c.questions))
+  const questionGroups = activeCategory
+    ? [{ label: activeCategory.label, questions: consolidateForForm(activeCategory.questions) }]
+    : categories.map((c) => ({ label: c.label, questions: consolidateForForm(c.questions) }))
 
   function getHeaderHeight() {
     return headerRef.current ? headerRef.current.offsetHeight : 0
@@ -163,7 +163,7 @@ export default function App() {
 
           {/* Contact Form — always visible, copy adapts to selected category */}
           <div ref={contactFormRef}>
-            <ContactForm category={activeCategory} prefill={formPrefill} questions={formQuestions} highlighted={formHighlighted} focusSubject={formFocusSubject} />
+            <ContactForm category={activeCategory} prefill={formPrefill} questionGroups={questionGroups} highlighted={formHighlighted} focusSubject={formFocusSubject} />
           </div>
 
           <div style={styles.divider} />

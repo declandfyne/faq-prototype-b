@@ -43,7 +43,7 @@ const GreenCheck = () => (
 )
 
 
-export default function ContactForm({ category, prefill, questions = [], highlighted, focusSubject }) {
+export default function ContactForm({ category, prefill, questionGroups = [], highlighted, focusSubject }) {
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
@@ -256,9 +256,18 @@ export default function ContactForm({ category, prefill, questions = [], highlig
                 }}
               >
                 <option value="" disabled>Select a subject</option>
-                {questions.map((q) => (
-                  <option key={q.id} value={q.title}>{q.title}</option>
-                ))}
+                {questionGroups.length === 1
+                  ? questionGroups[0].questions.map((q) => (
+                      <option key={q.id} value={q.title}>{q.title}</option>
+                    ))
+                  : questionGroups.map((group) => (
+                      <optgroup key={group.label} label={group.label}>
+                        {group.questions.map((q) => (
+                          <option key={q.id} value={q.title}>{q.title}</option>
+                        ))}
+                      </optgroup>
+                    ))
+                }
               </select>
               <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', display: 'flex', pointerEvents: 'none' }}>
                 <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
