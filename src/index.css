@@ -117,6 +117,11 @@ input, textarea, select {
   .category-grid {
     grid-template-columns: 1fr 1fr 1fr !important;
   }
+
+  /* Returns banner taller on desktop */
+  .returns-banner {
+    max-height: 420px !important;
+  }
 }
 
 .accordion-answer-html ul {

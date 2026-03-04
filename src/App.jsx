@@ -72,6 +72,12 @@ export default function App() {
       </div>
 
       <div ref={frameRef} style={styles.mobileFrame} className="main-frame">
+        <img
+          src="/Returns Banner (1).jpg"
+          alt="Returns Banner"
+          className="returns-banner"
+          style={styles.returnsBanner}
+        />
         <main style={styles.main}>
           {/* Hero */}
           <section style={styles.hero}>
@@ -171,13 +177,13 @@ const styles = {
   page: {
     position: 'fixed',
     inset: 0,
-    background: '#f5f5f5',
+    background: '#fff',
     display: 'flex',
     flexDirection: 'column',
   },
   mobileFrame: {
     flex: 1,
-    background: '#f5f5f5',
+    background: '#fff',
     overflowY: 'auto',
     display: 'flex',
     flexDirection: 'column',
@@ -286,5 +292,12 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: 8,
+  },
+  returnsBanner: {
+    width: '100%',
+    display: 'block',
+    maxHeight: 200,
+    objectFit: 'cover',
+    objectPosition: 'center top',
   },
 }
