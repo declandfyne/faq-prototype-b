@@ -54,30 +54,26 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
       {/* Header row */}
       <button
         className="accordion-item-btn"
-        style={{
-          ...styles.titleRow,
-          background: open ? '#000' : 'transparent',
-          borderRadius: open ? '10px 10px 0 0' : 0,
-        }}
+        style={styles.titleRow}
         onClick={onToggle}
         aria-expanded={open}
       >
         <div style={styles.titleGroup}>
-          <span style={{ ...styles.titleText, color: open ? '#fff' : '#1e1e1e' }}>{question.title}</span>
+          <span style={styles.titleText}>{question.title}</span>
           {question.headerSubtitle && (
-            <span style={{ ...styles.headerSubtitle, color: open ? 'rgba(255,255,255,0.65)' : '#888888' }}>{question.headerSubtitle}</span>
+            <span style={styles.headerSubtitle}>{question.headerSubtitle}</span>
           )}
         </div>
         {question.logos && (
           <div style={styles.headerLogos}>
             {question.logos.map((logo) => logoFiles[logo] && (
-              <img key={logo} src={logoFiles[logo]} alt={logo} style={{ ...styles.headerLogoImg, filter: open ? 'invert(1)' : 'none' }} />
+              <img key={logo} src={logoFiles[logo]} alt={logo} style={styles.headerLogoImg} />
             ))}
           </div>
         )}
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
           {open
-            ? <path d="M2 7h10" stroke="#fff" strokeWidth="1.5" strokeLinecap="round"/>
+            ? <path d="M2 7h10" stroke="#000" strokeWidth="1.5" strokeLinecap="round"/>
             : <path d="M7 2v10M2 7h10" stroke="#000" strokeWidth="1.5" strokeLinecap="round"/>
           }
         </svg>
@@ -119,6 +115,7 @@ const styles = {
     overflow: 'hidden',
   },
   itemOpen: {
+    background: '#fff',
     border: '1px solid #000',
     borderRadius: 10,
     overflow: 'hidden',
