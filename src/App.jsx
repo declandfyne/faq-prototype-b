@@ -82,19 +82,15 @@ export default function App() {
         />
         <div style={styles.innerFrame} className="main-frame">
         <main style={styles.main}>
-          {/* Hero */}
-          <section style={styles.hero}>
-            <p style={styles.heroBody}>
-              We pride ourselves in the customer service we provide. If there is
-              anything at all you need help with. Get in touch.
-            </p>
-          </section>
-
           <SearchBar onSelect={handleSearchSelect} />
 
           {/* CTA Buttons */}
           <section style={styles.ctas} className="cta-buttons">
             <p style={styles.heroTitle}>How can we help?</p>
+            <p style={styles.heroBody}>
+              We pride ourselves in the customer service we provide. If there is
+              anything at all you need help with. Get in touch.
+            </p>
             <button style={styles.btnPrimary} className="cta-btn" onClick={() => window.open('https://swap-os.com/', '_blank')}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M1 4h9a4 4 0 0 1 0 8H6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
