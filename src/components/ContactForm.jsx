@@ -62,6 +62,9 @@ export default function ContactForm({ category, prefill, questions = [], highlig
   const [activeField, setActiveField] = useState(null)
   const [agentPreference, setAgentPreference] = useState(null)
   const [showModal, setShowModal] = useState(false)
+  const [attachments, setAttachments] = useState([])
+  const [submitAttempted, setSubmitAttempted] = useState(false)
+  const [questionAgentPrefilled, setQuestionAgentPrefilled] = useState(false)
 
   useEffect(() => {
     if (prefill?.subject) {
@@ -72,6 +75,17 @@ export default function ContactForm({ category, prefill, questions = [], highlig
   useEffect(() => {
     setAgentPreference(null)
   }, [form.orderNumber])
+
+  useEffect(() => {
+    if (previousAgent) {
+      const prefill = `${previousAgent} can help you with whatever you are needing help with, give ${previousAgent} as much information as possible.`
+      setForm(prev => ({ ...prev, question: prev.question === '' || questionAgentPrefilled ? prefill : prev.question }))
+      setQuestionAgentPrefilled(true)
+    } else if (questionAgentPrefilled) {
+      setForm(prev => ({ ...prev, question: '' }))
+      setQuestionAgentPrefilled(false)
+    }
+  }, [previousAgent]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const NO_ORDER_SUBJECTS = [
     'When are you restocking?',
@@ -130,9 +144,20 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     setTouched((prev) => ({ ...prev, [name]: false }))
   }
 
+  function handleAttachmentAdd(e) {
+    const files = Array.from(e.target.files)
+    setAttachments(prev => [...prev, ...files])
+    e.target.value = ''
+  }
+
+  function removeAttachment(index) {
+    setAttachments(prev => prev.filter((_, i) => i !== index))
+  }
+
   function handleSubmit(e) {
     e.preventDefault()
     if (!isFormValid) {
+      setSubmitAttempted(true)
       setTouched({ subject: true, firstName: true, email: true, orderNumber: true, question: true, agentPreference: true })
       return
     }
@@ -144,6 +169,9 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     setForm({ firstName: '', lastName: '', email: '', orderNumber: '', subject: '', question: '' })
     setTouched({})
     setAgentPreference(null)
+    setAttachments([])
+    setSubmitAttempted(false)
+    setQuestionAgentPrefilled(false)
   }
 
   const title = category ? category.faqTitle : 'Need to contact us?'
@@ -310,7 +338,6 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             <div style={styles.field}>
               <label style={styles.label}>
                 What is your order number?<span style={styles.required}>*</span>
-                <span style={styles.hint}> — 11 characters</span>
                 {form.orderNumber.trim().length === 11 && !errors.orderNumber && <GreenCheck />}
               </label>
               <div style={{ position: 'relative' }}>
@@ -332,9 +359,11 @@ export default function ContactForm({ category, prefill, questions = [], highlig
               </div>
               {touched.orderNumber && errors.orderNumber ? (
                 <p style={styles.errorMsg}>{errors.orderNumber}</p>
-              ) : form.orderNumber.trim().length > 0 && form.orderNumber.trim().length < 11 && (
+              ) : (
                 <p style={styles.charCount}>
-                  {form.orderNumber.trim().length}/11 characters
+                  {form.orderNumber.trim().length > 0 && form.orderNumber.trim().length < 11
+                    ? `${form.orderNumber.trim().length}/11 characters`
+                    : '11 characters'}
                 </p>
               )}
             </div>
@@ -424,7 +453,7 @@ export default function ContactForm({ category, prefill, questions = [], highlig
           {/* Question */}
           <div style={styles.field}>
             <label style={styles.label}>
-              What is your question?<span style={styles.required}>*</span>
+              Tell us more about your problem<span style={styles.required}>*</span>
               {form.question.trim() && !errors.question && <GreenCheck />}
             </label>
             <div style={{ position: 'relative' }}>
@@ -446,23 +475,69 @@ export default function ContactForm({ category, prefill, questions = [], highlig
             {touched.question && errors.question && (
               <p style={styles.errorMsg}>{errors.question}</p>
             )}
+
+            {/* Attachments */}
+            <div style={styles.attachArea}>
+              <label style={styles.attachBtn}>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12.5 6.5l-5.5 5.5a3.5 3.5 0 0 1-4.95-4.95l5.5-5.5a2 2 0 0 1 2.83 2.83l-5.5 5.5a.5.5 0 0 1-.71-.71l5.5-5.5" stroke="#000" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Attach files
+                <input
+                  type="file"
+                  multiple
+                  accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"
+                  onChange={handleAttachmentAdd}
+                  style={{ display: 'none' }}
+                />
+              </label>
+              {attachments.length > 0 && (
+                <div style={styles.attachList}>
+                  {attachments.map((file, i) => (
+                    <div key={i} style={styles.attachItem}>
+                      <span style={styles.attachName} title={file.name}>{file.name}</span>
+                      <button type="button" style={styles.attachRemove} onClick={() => removeAttachment(i)}>
+                        <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
-          <button
-            type="submit"
-            style={{
-              ...styles.submitBtn,
-              background: isFormValid ? '#000' : '#e8e8e8',
-              color: isFormValid ? '#fff' : '#aaa',
-              cursor: isFormValid ? 'pointer' : 'default',
-              transition: 'background 0.2s, color 0.2s',
-            }}
-          >
-            SUBMIT
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
+          <div style={styles.submitArea}>
+            <button
+              type="submit"
+              style={{
+                ...styles.submitBtn,
+                background: isFormValid ? '#000' : '#e8e8e8',
+                color: isFormValid ? '#fff' : '#aaa',
+                cursor: isFormValid ? 'pointer' : 'default',
+                transition: 'background 0.2s, color 0.2s',
+              }}
+            >
+              SUBMIT
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            {submitAttempted && !isFormValid && (() => {
+              const missing = [
+                errors.subject && 'subject',
+                errors.firstName && 'first name',
+                errors.email && 'email',
+                showOrderNumber && errors.orderNumber && 'order number',
+                errors.question && 'your message',
+                showAgentPicker && errors.agentPreference && 'agent preference',
+              ].filter(Boolean)
+              return (
+                <p style={styles.submitError}>
+                  Please complete: {missing.join(', ')}
+                </p>
+              )
+            })()}
+          </div>
         </form>
       </div>
     </>
@@ -699,6 +774,69 @@ const styles = {
     border: 'none',
     padding: 0,
   },
+  attachArea: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 8,
+    marginTop: 4,
+  },
+  attachBtn: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 600,
+    fontSize: 10,
+    letterSpacing: 0.2,
+    color: '#000',
+    cursor: 'pointer',
+    border: '1px solid #d7d7d7',
+    borderRadius: 5,
+    padding: '6px 10px',
+    width: 'fit-content',
+    userSelect: 'none',
+  },
+  attachList: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 6,
+  },
+  attachItem: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    background: '#f5f5f5',
+    borderRadius: 5,
+    padding: '5px 8px',
+  },
+  attachName: {
+    fontFamily: 'Raleway, sans-serif',
+    fontSize: 10,
+    color: '#000',
+    flex: 1,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+  attachRemove: {
+    background: '#e8e8e8',
+    border: 'none',
+    borderRadius: '50%',
+    width: 18,
+    height: 18,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
+    flexShrink: 0,
+    padding: 0,
+  },
+  submitArea: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 8,
+  },
   submitBtn: {
     border: 'none',
     borderRadius: 80,
@@ -712,6 +850,14 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
+  },
+  submitError: {
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 400,
+    fontSize: 10,
+    color: '#e53e3e',
+    lineHeight: 1.5,
+    textAlign: 'center',
   },
   modalBackdrop: {
     position: 'fixed',
