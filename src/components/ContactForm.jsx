@@ -76,17 +76,6 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     setAgentPreference(null)
   }, [form.orderNumber])
 
-  useEffect(() => {
-    if (previousAgent) {
-      const prefill = `${previousAgent} can help you with whatever you are needing help with, give ${previousAgent} as much information as possible.`
-      setForm(prev => ({ ...prev, question: prev.question === '' || questionAgentPrefilled ? prefill : prev.question }))
-      setQuestionAgentPrefilled(true)
-    } else if (questionAgentPrefilled) {
-      setForm(prev => ({ ...prev, question: '' }))
-      setQuestionAgentPrefilled(false)
-    }
-  }, [previousAgent]) // eslint-disable-line react-hooks/exhaustive-deps
-
   const NO_ORDER_SUBJECTS = [
     'When are you restocking?',
     'I have a question about a product',
@@ -104,6 +93,17 @@ export default function ContactForm({ category, prefill, questions = [], highlig
     : null
   const showAgentPicker = matchedRecord !== null
   const previousAgent = matchedRecord ? matchedRecord.agent : null
+
+  useEffect(() => {
+    if (previousAgent) {
+      const agentPrefill = `${previousAgent} can help you with whatever you are needing help with, give ${previousAgent} as much information as possible.`
+      setForm(prev => ({ ...prev, question: prev.question === '' || questionAgentPrefilled ? agentPrefill : prev.question }))
+      setQuestionAgentPrefilled(true)
+    } else if (questionAgentPrefilled) {
+      setForm(prev => ({ ...prev, question: '' }))
+      setQuestionAgentPrefilled(false)
+    }
+  }, [previousAgent]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const errors = {
     subject: validateField('subject', form.subject, showOrderNumber),
