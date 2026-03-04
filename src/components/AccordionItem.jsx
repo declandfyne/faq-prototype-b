@@ -50,7 +50,7 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
   }
 
   return (
-    <div style={styles.item}>
+    <div style={open ? styles.itemOpen : styles.item}>
       {/* Header row */}
       <button style={styles.titleRow} onClick={onToggle} aria-expanded={open}>
         {question.iconKey && ICONS[question.iconKey] && (
@@ -69,19 +69,11 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
             ))}
           </div>
         )}
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 20 20"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          style={{
-            flexShrink: 0,
-            transition: 'transform 0.2s',
-            transform: open ? 'rotate(180deg)' : 'rotate(0deg)',
-          }}
-        >
-          <path d="M5 7.5L10 12.5L15 7.5" stroke="#999" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
+          {open
+            ? <path d="M2 7h10" stroke="#000" strokeWidth="1.5" strokeLinecap="round"/>
+            : <path d="M7 2v10M2 7h10" stroke="#000" strokeWidth="1.5" strokeLinecap="round"/>
+          }
         </svg>
       </button>
 
@@ -115,6 +107,10 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
 
 const styles = {
   item: {
+    background: 'transparent',
+    borderBottom: '1px solid #e8e8e8',
+  },
+  itemOpen: {
     background: '#fff',
     border: '1px solid #e8e8e8',
     borderRadius: 12,
