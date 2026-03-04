@@ -87,6 +87,7 @@ function getResults(query) {
 export default function SearchBar({ onSelect }) {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
   const wrapRef = useRef(null)
   const inputRef = useRef(null)
 
@@ -115,7 +116,7 @@ export default function SearchBar({ onSelect }) {
 
   return (
     <div ref={wrapRef} style={styles.wrap}>
-      <div style={styles.inputWrap}>
+      <div style={{ ...styles.inputWrap, borderColor: isFocused ? '#000' : '#d7d7d7' }}>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={styles.searchIcon}>
           <circle cx="6" cy="6" r="4.5" stroke="#aaa" strokeWidth="1.4"/>
           <path d="M9.5 9.5l2.5 2.5" stroke="#aaa" strokeWidth="1.4" strokeLinecap="round"/>
@@ -124,8 +125,9 @@ export default function SearchBar({ onSelect }) {
           ref={inputRef}
           value={query}
           onChange={(e) => { setQuery(e.target.value); setOpen(true) }}
-          onFocus={() => setOpen(true)}
-          placeholder="Search FAQs…"
+          onFocus={() => { setOpen(true); setIsFocused(true) }}
+          onBlur={() => setIsFocused(false)}
+          placeholder="What do you need help with?"
           style={styles.input}
           autoComplete="off"
         />
@@ -169,7 +171,7 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     border: '1px solid #d7d7d7',
-    borderRadius: 5,
+    borderRadius: 8,
     height: 40,
     padding: '0 8px',
     gap: 8,

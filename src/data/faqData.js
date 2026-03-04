@@ -42,6 +42,7 @@ export const categories = [
       {
         id: 'orders-0',
         title: 'Track My Order',
+        iconKey: 'clock',
         headerSubtitle: 'Shipping updates, tracking links',
         subQuestion: 'Looking for your tracking information?',
         answer: `Once your order has been dispatched, you will receive a <strong>shipping confirmation email</strong> containing your tracking link.<br><br><span class="sec">How to track</span><ul><li>Check your confirmation email for a tracking link</li><li>Log in to your account to view order status</li><li>Use the <strong>DHL tracking portal</strong> with your tracking number</li></ul><span class="sec">No tracking update yet?</span>Tracking information can take up to <strong>24 hours</strong> to update after dispatch. If you still can't locate your details after this time, please get in touch with our customer care team.`,
@@ -49,6 +50,7 @@ export const categories = [
       {
         id: 'orders-0b',
         title: 'Cancel My Order',
+        iconKey: 'alert',
         headerSubtitle: 'Before dispatch only',
         subQuestion: 'Need to cancel your order?',
         answer: `We process orders quickly, so cancellations are only possible if your order has <strong>not yet entered fulfilment</strong>.<br><br><span class="sec">How to request</span>Contact our customer care team <strong>as soon as possible</strong> with your order number. We will do our best to cancel it in time — however, we cannot guarantee cancellation once an order is being processed.<br><br><span class="sec">Already dispatched?</span>If your order has already shipped, we are unable to cancel it at this stage. You are welcome to <strong>return the item</strong> once received using our hassle-free returns portal.`,
@@ -56,6 +58,7 @@ export const categories = [
       {
         id: 'orders-1',
         title: 'Wrong Order',
+        iconKey: 'alert',
         headerSubtitle: 'Sent the wrong product',
         subQuestion: 'Received the wrong item?',
         answer: `We're sorry to hear you received the wrong item. Please contact our customer care team as soon as possible so we can make it right.<br><br><span class="sec">What to include</span><ul><li>Your <strong>order number</strong></li><li>A photo of the item(s) received</li><li>A photo of your order slip</li></ul>Our team will review and arrange the correct item or a refund for you.`,
@@ -63,6 +66,7 @@ export const categories = [
       {
         id: 'orders-2',
         title: 'Missing Item',
+        iconKey: 'alert',
         headerSubtitle: 'Item missing from my parcel',
         subQuestion: "Were you expecting an item and it wasn't included in your delivery?",
         answer: `We're sorry to hear an item was missing from your delivery. To resolve this as quickly as possible, please upload clear photos of the following:<br><br><ul><li>Every item you received</li><li>Your order slip</li></ul>These images will help us process the investigation more efficiently.`,
@@ -70,6 +74,7 @@ export const categories = [
       {
         id: 'orders-3',
         title: 'Order Not Received',
+        iconKey: 'clock',
         headerSubtitle: 'Delivery overdue',
         subQuestion: "We're Here to Help!",
         answer: `We're so sorry you have not received your order. We know how frustrating this can be and will do our absolute best to resolve it quickly.<br><br><span class="sec">Next Steps</span>To begin our investigation, please provide your <strong>full shipping address</strong>. This allows us to rule out any address-related issues on our end. Once we have this, we will look into the matter right away.`,
@@ -77,6 +82,7 @@ export const categories = [
       {
         id: 'orders-4',
         title: 'I entered the wrong address',
+        iconKey: 'alert',
         headerSubtitle: 'Change or correct my address',
         subQuestion: 'Need to change your delivery address?',
         answer: `We can only update shipping addresses <strong>before your order has been fulfilled</strong>. Once it has entered the fulfilment process, we're unable to make changes internally — please contact us as soon as possible if you notice an error.<br><br><span class="sec">If already fulfilled</span>You may still be able to adjust delivery details directly through <strong>DHL's On Demand Delivery (ODD)</strong> service. Options include:<ul><li>Rescheduling delivery</li><li>Updating the delivery address</li><li>Arranging a pickup location</li></ul>If you're unsure of your order status, feel free to reach out to our Customer Care Team.`,
@@ -93,6 +99,7 @@ export const categories = [
       {
         id: 'sizing-0',
         title: 'Do your sizes run true to size?',
+        iconKey: 'help',
         headerSubtitle: 'Fit & cut guidance',
         subQuestion: 'Wondering how DFYNE sizes compare?',
         answer: `Generally speaking, our sizing runs <strong>true to size</strong> — however, there are a few things worth knowing depending on what you're ordering.<br><br><span class="sec">Leggings & Shorts</span>Our leggings and shorts are designed with a <strong>compressive, second-skin fit</strong>. If you prefer more room or are between sizes, we recommend <strong>sizing up</strong>.<br><br><span class="sec">Tops & Crop Tops</span>Our tops tend to run <strong>slightly fitted</strong>. If you like a relaxed or oversized look, go up a size. For a more structured, cropped fit, stick to your usual size.<br><br><span class="sec">Seamless Sets</span>Seamless pieces are stretchy and forgiving — most customers find their usual size works well, though those with a more athletic build may prefer to size up.`,
@@ -100,6 +107,7 @@ export const categories = [
       {
         id: 'sizing-1',
         title: 'How do I find my size?',
+        iconKey: 'help',
         headerSubtitle: 'Measurements & fit guide',
         subQuestion: 'Not sure what size to order?',
         answer: `We have detailed <strong>size guides</strong> available on each product page. We recommend measuring yourself and comparing to our size chart for the best fit.<br><br><span class="sec">How to measure</span><ul><li><strong>Bust</strong> — measure around the fullest part of your chest</li><li><strong>Waist</strong> — measure around your natural waistline</li><li><strong>Hips</strong> — measure around the fullest part of your hips</li></ul>Once you have your measurements, compare them to the size guide on the product page to find your best fit.`,
@@ -107,6 +115,7 @@ export const categories = [
       {
         id: 'sizing-1b',
         title: "What if I'm between sizes?",
+        iconKey: 'help',
         headerSubtitle: 'Sizing up or down',
         subQuestion: "Can't decide between two sizes?",
         answer: `It depends on the product type and your personal fit preference.<br><br><span class="sec">Leggings & Shorts</span>If you're between sizes, we recommend <strong>sizing up</strong>. Our leggings are compressive and will stretch to fit — going up ensures comfort throughout the day.<br><br><span class="sec">Tops & Crop Tops</span>For a more fitted, structured look, go with the smaller size. If you prefer a relaxed fit or have a broader back or shoulders, <strong>size up</strong>.<br><br><span class="sec">Seamless Sets</span>We recommend sticking to your usual size for seamless pieces, as the fabric has natural stretch and will adapt to your shape.<br><br>Still unsure? Get in touch — we're happy to help you find the right fit.`,
@@ -114,6 +123,7 @@ export const categories = [
       {
         id: 'sizing-2',
         title: "Item doesn't fit",
+        iconKey: 'alert',
         headerSubtitle: 'Exchanges & returns',
         subQuestion: 'Did your item not fit as expected?',
         answer: `We offer <strong>hassle-free returns within 100 days</strong>. If your item doesn't fit, you can return it for a different size or a full refund.<br><br><span class="sec">How to return</span>Visit our <strong>returns portal</strong> to start the process. It only takes a few minutes.`,
@@ -121,6 +131,7 @@ export const categories = [
       {
         id: 'sizing-3',
         title: 'Can I see the size guide?',
+        iconKey: 'help',
         headerSubtitle: 'Charts & measurements',
         subQuestion: 'Looking for our full size guide?',
         answer: `You can find our full size guide on our website. Each product page also includes a dedicated size guide specific to that style.<br><br><span class="sec">View Size Guide</span>Head to <strong>dfyne.com</strong> and look for the size guide link on any product page, or visit: <a href="https://dfyne.com/pages/size-guide" target="_blank" rel="noopener noreferrer">dfyne.com/pages/size-guide</a><br><br>If you're unsure about a specific product, feel free to get in touch and we'll help you find the right size.`,
@@ -137,6 +148,7 @@ export const categories = [
       {
         id: 'payments-0',
         title: 'Accepted Payment Methods',
+        iconKey: 'help',
         subQuestion: 'What payment methods do we accept?',
         answer: `We accept a wide range of payment methods to make checkout as easy as possible.<br><br><span class="sec">Cards</span><ul><li>Visa</li><li>Mastercard</li><li>American Express</li></ul><span class="sec">Buy Now, Pay Later</span><ul><li>Klarna</li><li>Afterpay</li></ul>`,
         logos: ['visa', 'mastercard', 'amex', 'klarna', 'afterpay'],
@@ -144,12 +156,14 @@ export const categories = [
       {
         id: 'payments-1',
         title: 'Cancelled Payment',
+        iconKey: 'alert',
         subQuestion: 'Did a payment get cancelled?',
         answer: `This is most commonly caused by <strong>information not matching</strong> at checkout — for example, if the billing address entered does not match the address your card is registered to.<br><br><span class="sec">What to do</span>Please double check all information entered and ensure it is accurate before re-placing your order.<br><br>Please note refunds can take <strong>3–5 working days</strong> to return to your original payment method.`,
       },
       {
         id: 'payments-2',
         title: 'Overcharge on my card',
+        iconKey: 'alert',
         subQuestion: 'Were you overcharged?',
         answer: `We apologise for any discrepancy in charges. Please contact our customer care team with your <strong>order number</strong> and details of the charge.<br><br>We will investigate immediately and issue a refund for any overcharge as quickly as possible.`,
         logos: ['visa', 'mastercard'],
@@ -157,12 +171,14 @@ export const categories = [
       {
         id: 'payments-2b',
         title: 'I was charged but my order didn\'t go through',
+        iconKey: 'alert',
         subQuestion: 'Did you get charged for a failed order?',
         answer: `This can happen when a payment is initially authorised but the order fails to complete. In most cases this is a <strong>pending charge</strong> and will drop off your account within <strong>3–5 business days</strong> without any action needed.<br><br><span class="sec">If the charge persists</span>If the charge has not cleared after 5 business days, please get in touch with our customer care team and include your <strong>order number</strong> and a <strong>screenshot of the charge</strong> so we can investigate promptly.`,
       },
       {
         id: 'payments-3',
         title: 'Buy Now, Pay Later',
+        iconKey: 'help',
         subQuestion: 'Having an issue with Buy Now, Pay Later?',
         answer: `We support several Buy Now, Pay Later options at checkout. If you are experiencing issues with a BNPL payment, we recommend <strong>contacting the provider directly</strong> as they manage the payment plan.<br><br>If you need further assistance, our team is happy to help.`,
         logos: ['klarna', 'afterpay'],
@@ -170,6 +186,7 @@ export const categories = [
       {
         id: 'payments-4',
         title: 'Refund',
+        iconKey: 'clock',
         subQuestion: 'Waiting on a refund?',
         answer: `Refunds are processed within <strong>3–5 working days</strong> of us receiving your returned item. The time it takes to appear in your account may vary depending on your bank or payment provider.<br><br>If it has been longer than <strong>7 working days</strong>, please contact us with your order number and we will look into this for you.`,
       },
@@ -185,6 +202,7 @@ export const categories = [
       {
         id: 'rewards-1',
         title: 'Redeeming Points',
+        iconKey: 'help',
         subQuestion: '',
         answer: `To redeem your points, click the Rewards section at the top left of our homepage. A widget will appear at the bottom where you can log in to your rewards account and convert points into a discount code for checkout.<br><br><strong>Important Info:</strong><ul><li>Minimum spend of $40 required.</li><li>Cannot be used with other discount codes.</li><li>Earn 10 points per $1 spent (limited to one order per week).</li><li>Receive 200 points per review (one review per order, every 7 days).</li><li>Points can also be earned for:<ul><li>Referring friends</li><li>Following us on Instagram and Facebook</li></ul></li><li>Minimum redemption is 1,000 points, redeemable in increments of 1,000 (each 1,000 points = $5 discount).</li></ul><br><strong>iPhone/Android Instructions:</strong><ul><li>Select Rewards from the menu.</li><li>Log in to your rewards account.</li><li>Tap the DFYNE logo to return to the homepage.</li><li>Re-select Rewards.</li><li>You should now see and be able to redeem your points.</li></ul><br><strong>Points Transfer Time</strong><br>Please allow 30 days for points to be credited after your purchase.`,
       },
@@ -200,24 +218,28 @@ export const categories = [
       {
         id: 'customs-1',
         title: '🇺🇸 USA',
+        iconKey: 'help',
         subQuestion: 'Ordering from the USA?',
         answer: `<span class="sec">Import Threshold</span>The threshold for bringing goods into the US from the UK is <strong>$800 USD</strong>.<br><br>Any orders with a value above this amount will be charged import fees.`,
       },
       {
         id: 'customs-2',
         title: '🇨🇦 Canada',
+        iconKey: 'help',
         subQuestion: 'Ordering from Canada?',
         answer: `As we are <strong>IOSS-registered</strong>, orders under the <strong>$20 CAD</strong> threshold will not incur any additional charges.<br><br><span class="sec">Above the threshold</span>If your order is above this value, customs duties will be charged at checkout. This should prevent additional charges as the order passes through customs clearance.<br><br>Please note this threshold is set by your local customs office and we are unable to alter the total value of any duties requested.`,
       },
       {
         id: 'customs-3',
         title: '🇪🇺 Europe',
+        iconKey: 'help',
         subQuestion: 'Ordering from Europe?',
         answer: `<span class="sec">Under €150</span>For all EU member countries, customers will <strong>not be charged customs fees</strong> on purchases under <strong>€150 EUR</strong>.<br><br><span class="sec">Over €150</span>Orders above this value will be subject to a fee at checkout, with no further payment required at the point of delivery.<br><br><span class="sec">Germany</span>Due to specific customs requirements, duties and taxes for orders over €150 will be charged <strong>at point of delivery</strong>, not at checkout.`,
       },
       {
         id: 'customs-4',
         title: 'All Other Regions',
+        iconKey: 'help',
         subQuestion: 'Ordering from another region?',
         answer: `DFYNE has no control over customs and import tax, and charges vary widely by country. Your local carrier will inform you of any additional duties if required.<br><br><span class="sec">Norway</span>Customs fees are now charged <strong>at checkout</strong>, rather than at the point of delivery.<br><br><span class="sec">All other regions</span>You may face customs charges issued by your local customs authority. You will be <strong>responsible for payment</strong> of any fees should there be any.`,
       },
