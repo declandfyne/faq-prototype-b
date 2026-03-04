@@ -194,6 +194,7 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: 24,
+    paddingTop: 24,
   },
   hero: {
     padding: '32px 16px 28px',
