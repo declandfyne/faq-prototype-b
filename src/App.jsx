@@ -108,8 +108,6 @@ export default function App() {
             </button>
           </section>
 
-          <SearchBar onSelect={handleSearchSelect} />
-
           <div style={styles.divider} />
 
           {/* Category section */}
@@ -117,6 +115,8 @@ export default function App() {
             <p style={styles.sectionTitle}>Here are our most frequently asked questions</p>
             <p style={styles.sectionBody}>Find answers to common questions.</p>
           </section>
+
+          <SearchBar onSelect={handleSearchSelect} />
 
           {/* Category grid */}
           <section style={styles.gridWrap}>
