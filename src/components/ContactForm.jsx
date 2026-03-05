@@ -53,7 +53,6 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
     question: '',
   })
   const [touched, setTouched] = useState({})
-  const [activeField, setActiveField] = useState(null)
   const [agentPreference, setAgentPreference] = useState(null)
   const [showModal, setShowModal] = useState(false)
   const [attachments, setAttachments] = useState([])
@@ -63,7 +62,6 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
 
   useEffect(() => {
     if (focusSubject) {
-      setActiveField('subject')
       subjectRef.current?.focus()
     }
   }, [focusSubject])
@@ -136,7 +134,6 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
   }
 
   function handleFocus(e) {
-    setActiveField(e.target.name)
     if (e.target.name === 'question' && questionAgentPrefilled && agentPrefillText && form.question === agentPrefillText) {
       setForm(prev => ({ ...prev, question: '' }))
       setQuestionAgentPrefilled(false)
@@ -144,7 +141,6 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
   }
 
   function handleBlur(e) {
-    setActiveField(null)
     setTouched((prev) => ({ ...prev, [e.target.name]: true }))
   }
 
@@ -190,17 +186,15 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
 
   function fieldStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
-    const isActive = activeField === name
     const paddingRight = value.trim() !== '' ? 32 : 16
-    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : 'transparent'
+    const borderColor = hasError ? '#e53e3e' : '#000'
     return { ...styles.input, borderColor, paddingRight }
   }
 
   function textareaStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
-    const isActive = activeField === name
     const paddingRight = value.trim() !== '' ? 32 : 16
-    const borderColor = hasError ? '#e53e3e' : isActive ? '#000' : 'transparent'
+    const borderColor = hasError ? '#e53e3e' : '#000'
     const isPrefill = name === 'question' && questionAgentPrefilled && value === agentPrefillText
     return { ...styles.textarea, borderColor, paddingRight, color: isPrefill ? '#767676' : '#000' }
   }
@@ -252,7 +246,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 style={{
                   ...styles.select,
                   backgroundImage: 'none',
-                  borderColor: touched.subject && errors.subject ? '#e53e3e' : activeField === 'subject' ? '#000' : 'transparent',
+                  borderColor: touched.subject && errors.subject ? '#e53e3e' : '#000',
                   paddingRight: form.subject && !errors.subject ? 78 : form.subject ? 54 : 32,
                 }}
               >
@@ -322,9 +316,9 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 value={form.lastName}
                 onChange={handleChange}
                 onFocus={handleFocus}
-                onBlur={() => setActiveField(null)}
+                onBlur={handleBlur}
                 placeholder="Pearson"
-                style={{ ...styles.input, borderColor: activeField === 'lastName' ? '#000' : 'transparent' }}
+                style={{ ...styles.input, borderColor: '#000' }}
               />
             </div>
           </div>
@@ -658,31 +652,31 @@ const styles = {
     lineHeight: 1.4,
   },
   input: {
-    border: '1px solid transparent',
+    border: '1px solid #000',
     borderRadius: 4,
-    height: 52,
+    height: 45,
     padding: '0 16px',
     fontSize: 14,
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 400,
     letterSpacing: -0.154,
     color: '#000',
-    background: '#f5f5f5',
+    background: '#fff',
     width: '100%',
     outline: 'none',
     transition: 'border-color 0.15s',
   },
   select: {
-    border: '1px solid transparent',
+    border: '1px solid #000',
     borderRadius: 4,
-    height: 52,
+    height: 45,
     padding: '0 16px',
     fontSize: 14,
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 400,
     letterSpacing: -0.154,
     color: '#000',
-    background: '#f5f5f5',
+    background: '#fff',
     width: '100%',
     outline: 'none',
     appearance: 'none',
@@ -693,7 +687,7 @@ const styles = {
     cursor: 'pointer',
   },
   textarea: {
-    border: '1px solid transparent',
+    border: '1px solid #000',
     borderRadius: 4,
     height: 120,
     padding: '14px 16px',
@@ -702,7 +696,7 @@ const styles = {
     fontWeight: 400,
     letterSpacing: -0.154,
     color: '#000',
-    background: '#f5f5f5',
+    background: '#fff',
     width: '100%',
     resize: 'vertical',
     outline: 'none',
