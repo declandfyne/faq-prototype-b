@@ -220,7 +220,7 @@ const styles = {
     fontFamily: 'Raleway, sans-serif',
     fontWeight: 600,
     fontSize: 25,
-    letterSpacing: 875,
+    letterSpacing: 0.875,
     color: '#000',
     lineHeight: '32.5px',
   },
