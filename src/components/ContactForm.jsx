@@ -53,6 +53,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
     question: '',
   })
   const [touched, setTouched] = useState({})
+  const [focused, setFocused] = useState({})
   const [agentPreference, setAgentPreference] = useState(null)
   const [showModal, setShowModal] = useState(false)
   const [attachments, setAttachments] = useState([])
@@ -134,6 +135,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
   }
 
   function handleFocus(e) {
+    setFocused(prev => ({ ...prev, [e.target.name]: true }))
     if (e.target.name === 'question' && questionAgentPrefilled && agentPrefillText && form.question === agentPrefillText) {
       setForm(prev => ({ ...prev, question: '' }))
       setQuestionAgentPrefilled(false)
@@ -141,6 +143,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
   }
 
   function handleBlur(e) {
+    setFocused(prev => ({ ...prev, [e.target.name]: false }))
     setTouched((prev) => ({ ...prev, [e.target.name]: true }))
   }
 
@@ -184,11 +187,13 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
     ? `Get in touch and we'll sort out your ${category.label.toLowerCase()} query. We'll get back to you ASAP.`
     : "Get in touch and we'll sort you out. We'll get back to you ASAP."
 
+  const isFloated = (name) => focused[name] || form[name]?.trim?.() !== ''
+
   function fieldStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
     const paddingRight = value.trim() !== '' ? 32 : 16
     const borderColor = hasError ? '#e53e3e' : '#d0d0d0'
-    return { ...styles.input, borderColor, paddingRight }
+    return { ...styles.input, borderColor, paddingRight, paddingTop: 18, paddingBottom: 2 }
   }
 
   function textareaStyle(name, value = '') {
@@ -196,7 +201,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
     const paddingRight = value.trim() !== '' ? 32 : 16
     const borderColor = hasError ? '#e53e3e' : '#d0d0d0'
     const isPrefill = name === 'question' && questionAgentPrefilled && value === agentPrefillText
-    return { ...styles.textarea, borderColor, paddingRight, color: isPrefill ? '#767676' : '#000' }
+    return { ...styles.textarea, borderColor, paddingRight, color: isPrefill ? '#767676' : '#000', paddingTop: 26 }
   }
 
   return (
@@ -231,11 +236,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
 
           {/* Subject */}
           <div style={styles.field}>
-            <label style={styles.label}>
-              What do you need help with?<span style={styles.required}>*</span>
-              {form.subject && !errors.subject && <GreenCheck />}
-            </label>
-            <div style={{ position: 'relative' }}>
+            <div style={styles.floatingWrap}>
               <select
                 ref={subjectRef}
                 name="subject"
@@ -248,9 +249,11 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                   backgroundImage: 'none',
                   borderColor: touched.subject && errors.subject ? '#e53e3e' : '#d0d0d0',
                   paddingRight: form.subject && !errors.subject ? 78 : form.subject ? 54 : 32,
+                  paddingTop: 18,
+                  paddingBottom: 2,
                 }}
               >
-                <option value="" disabled>Select a subject</option>
+                <option value="" disabled></option>
                 {questionGroups.length === 1
                   ? questionGroups[0].questions.map((q) => (
                       <option key={q.id} value={q.title}>{q.title}</option>
@@ -265,6 +268,13 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 }
                 <option value="Something else">Something else</option>
               </select>
+              <label style={{
+                ...styles.floatingLabel,
+                ...(isFloated('subject') ? styles.floatingLabelFloated : {}),
+              }}>
+                What do you need help with?<span style={styles.required}>*</span>
+                {form.subject && !errors.subject && <GreenCheck />}
+              </label>
               <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', display: 'flex', pointerEvents: 'none' }}>
                 <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </span>
@@ -285,20 +295,22 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
           {/* First + Last Name */}
           <div style={styles.row}>
             <div style={styles.fieldHalf}>
-              <label style={styles.label}>
-                First Name<span style={styles.required}>*</span>
-                {form.firstName.trim() && !errors.firstName && <GreenCheck />}
-              </label>
-              <div style={{ position: 'relative' }}>
+              <div style={styles.floatingWrap}>
                 <input
                   name="firstName"
                   value={form.firstName}
                   onChange={handleChange}
                   onFocus={handleFocus}
                   onBlur={handleBlur}
-                  placeholder="Hannah"
                   style={fieldStyle('firstName', form.firstName)}
                 />
+                <label style={{
+                  ...styles.floatingLabel,
+                  ...(isFloated('firstName') ? styles.floatingLabelFloated : {}),
+                }}>
+                  First Name<span style={styles.required}>*</span>
+                  {form.firstName.trim() && !errors.firstName && <GreenCheck />}
+                </label>
                 {form.firstName && (
                   <button type="button" style={styles.iconClear} onClick={() => clearField('firstName')}>
                     <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -310,26 +322,28 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
               )}
             </div>
             <div style={styles.fieldHalf}>
-              <label style={styles.label}>Last Name</label>
-              <input
-                name="lastName"
-                value={form.lastName}
-                onChange={handleChange}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
-                placeholder="Pearson"
-                style={{ ...styles.input, borderColor: '#d0d0d0' }}
-              />
+              <div style={styles.floatingWrap}>
+                <input
+                  name="lastName"
+                  value={form.lastName}
+                  onChange={handleChange}
+                  onFocus={handleFocus}
+                  onBlur={handleBlur}
+                  style={{ ...styles.input, borderColor: '#d0d0d0', paddingTop: 18, paddingBottom: 2 }}
+                />
+                <label style={{
+                  ...styles.floatingLabel,
+                  ...(isFloated('lastName') ? styles.floatingLabelFloated : {}),
+                }}>
+                  Last Name
+                </label>
+              </div>
             </div>
           </div>
 
           {/* Email */}
           <div style={styles.field}>
-            <label style={styles.label}>
-              Email<span style={styles.required}>*</span>
-              {form.email.trim() && !errors.email && <GreenCheck />}
-            </label>
-            <div style={{ position: 'relative' }}>
+            <div style={styles.floatingWrap}>
               <input
                 name="email"
                 type="email"
@@ -337,9 +351,15 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 onChange={handleChange}
                 onFocus={handleFocus}
                 onBlur={handleBlur}
-                placeholder="hp@example.com"
                 style={fieldStyle('email', form.email)}
               />
+              <label style={{
+                ...styles.floatingLabel,
+                ...(isFloated('email') ? styles.floatingLabelFloated : {}),
+              }}>
+                Email<span style={styles.required}>*</span>
+                {form.email.trim() && !errors.email && <GreenCheck />}
+              </label>
               {form.email && (
                 <button type="button" style={styles.iconClear} onClick={() => clearField('email')}>
                   <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -354,21 +374,23 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
           {/* Order Number */}
           {showOrderNumber && (
             <div style={styles.field}>
-              <label style={styles.label}>
-                What is your order number?<span style={styles.required}>*</span>
-                {form.orderNumber.trim().length === 11 && !errors.orderNumber && <GreenCheck />}
-              </label>
-              <div style={{ position: 'relative' }}>
+              <div style={styles.floatingWrap}>
                 <input
                   name="orderNumber"
                   value={form.orderNumber}
                   onChange={handleChange}
                   onFocus={handleFocus}
                   onBlur={handleBlur}
-                  placeholder="ABC12345678"
                   maxLength={11}
                   style={fieldStyle('orderNumber', form.orderNumber)}
                 />
+                <label style={{
+                  ...styles.floatingLabel,
+                  ...(isFloated('orderNumber') ? styles.floatingLabelFloated : {}),
+                }}>
+                  Order Number<span style={styles.required}>*</span>
+                  {form.orderNumber.trim().length === 11 && !errors.orderNumber && <GreenCheck />}
+                </label>
                 {form.orderNumber && (
                   <button type="button" style={styles.iconClear} onClick={() => clearField('orderNumber')}>
                     <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -470,20 +492,25 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
 
           {/* Question */}
           <div style={styles.field}>
-            <label style={styles.label}>
-              Tell us more about your problem<span style={styles.required}>*</span>
-              {form.question.trim() && !errors.question && <GreenCheck />}
-            </label>
-            <div style={{ position: 'relative' }}>
+            <div style={{ ...styles.floatingWrap, height: 'auto' }}>
               <textarea
                 name="question"
                 value={form.question}
                 onChange={handleChange}
                 onFocus={handleFocus}
                 onBlur={handleBlur}
-                placeholder="I need help with something"
                 style={textareaStyle('question', form.question)}
               />
+              <label style={{
+                ...styles.floatingLabel,
+                top: 14,
+                transform: 'none',
+                ...(isFloated('question') ? { top: 6, fontSize: 9, color: 'rgba(0,0,0,0.5)' } : {}),
+                transition: 'all 0.15s ease',
+              }}>
+                Tell us more about your problem<span style={styles.required}>*</span>
+                {form.question.trim() && !errors.question && <GreenCheck />}
+              </label>
               {form.question && (
                 <button type="button" style={{ ...styles.iconClear, top: 10, transform: 'none' }} onClick={() => clearField('question')}>
                   <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 1l6 6M7 1L1 7" stroke="#666" strokeWidth="1.5" strokeLinecap="round"/></svg>
@@ -614,13 +641,39 @@ const styles = {
   field: {
     display: 'flex',
     flexDirection: 'column',
-    gap: 10,
+    gap: 6,
   },
   fieldHalf: {
     flex: 1,
     display: 'flex',
     flexDirection: 'column',
-    gap: 10,
+    gap: 6,
+  },
+  floatingWrap: {
+    position: 'relative',
+    height: 52,
+  },
+  floatingLabel: {
+    position: 'absolute',
+    left: 16,
+    top: '50%',
+    transform: 'translateY(-50%)',
+    fontFamily: 'Raleway, sans-serif',
+    fontWeight: 500,
+    fontSize: 13,
+    color: 'rgba(0,0,0,0.45)',
+    pointerEvents: 'none',
+    transition: 'all 0.15s ease',
+    display: 'flex',
+    alignItems: 'center',
+    gap: 2,
+    lineHeight: 1,
+  },
+  floatingLabelFloated: {
+    top: 8,
+    transform: 'none',
+    fontSize: 9,
+    color: 'rgba(0,0,0,0.5)',
   },
   label: {
     fontFamily: 'Raleway, sans-serif',
@@ -637,6 +690,7 @@ const styles = {
   },
   required: {
     color: 'red',
+    marginLeft: 1,
   },
   errorMsg: {
     fontFamily: 'Raleway, sans-serif',
@@ -655,7 +709,7 @@ const styles = {
   input: {
     border: '1px solid #d0d0d0',
     borderRadius: 4,
-    height: 45,
+    height: 52,
     padding: '0 16px',
     fontSize: 14,
     fontFamily: 'Raleway, sans-serif',
@@ -670,7 +724,7 @@ const styles = {
   select: {
     border: '1px solid #d0d0d0',
     borderRadius: 4,
-    height: 45,
+    height: 52,
     padding: '0 16px',
     fontSize: 14,
     fontFamily: 'Raleway, sans-serif',
