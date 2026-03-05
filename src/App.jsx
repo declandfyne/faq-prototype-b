@@ -223,7 +223,6 @@ const styles = {
     letterSpacing: 875,
     color: '#000',
     lineHeight: '32.5px',
-    height: 32.5,
   },
   heroBody: {
     fontFamily: 'Raleway, sans-serif',
