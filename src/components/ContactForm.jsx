@@ -614,11 +614,11 @@ const styles = {
   },
   title: {
     fontFamily: 'Raleway, sans-serif',
-    fontWeight: 600,
-    fontSize: 16,
-    letterSpacing: -0.32,
+    fontWeight: 700,
+    fontSize: 18,
+    letterSpacing: 1.05,
     color: '#281d1b',
-    lineHeight: 'normal',
+    lineHeight: '19.7969px',
   },
   subtitle: {
     fontFamily: 'Raleway, sans-serif',

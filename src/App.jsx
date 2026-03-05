@@ -127,6 +127,10 @@ export default function App() {
                 const next = id === activeCategoryId ? null : id
                 setActiveCategoryId(next)
                 setOpenQuestionId(null)
+                if (!next) {
+                  setShowForm(false)
+                  setFormPrefill(null)
+                }
                 if (next) setTimeout(() => scrollToSection(faqSectionRef), 100)
               }}
             />
