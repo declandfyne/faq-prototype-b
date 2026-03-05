@@ -624,11 +624,12 @@ const styles = {
   },
   label: {
     fontFamily: 'Raleway, sans-serif',
-    fontWeight: 800,
-    fontSize: 15,
-    letterSpacing: 0.2,
+    fontWeight: 500,
+    fontSize: 14,
+    letterSpacing: 1.05,
     color: '#000',
-    lineHeight: 1.3,
+    height: 27,
+    lineHeight: '27px',
   },
   hint: {
     fontWeight: 400,

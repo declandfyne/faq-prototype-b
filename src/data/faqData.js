@@ -126,7 +126,7 @@ export const categories = [
         iconKey: 'alert',
         headerSubtitle: 'Exchanges & returns',
         subQuestion: 'Did your item not fit as expected?',
-        answer: `We offer <strong>hassle-free returns within 100 days</strong>. If your item doesn't fit, you can return it for a different size or a full refund.<br><br><span class="sec">How to return</span>Visit our <strong>returns portal</strong> to start the process. It only takes a few minutes.`,
+        answer: `We offer <strong>hassle-free returns within 60 days</strong>. If your item doesn't fit, you can return it for a different size or a full refund.<br><br><span class="sec">How to return</span>Visit our <strong>returns portal</strong> to start the process. It only takes a few minutes.`,
       },
       {
         id: 'sizing-3',
