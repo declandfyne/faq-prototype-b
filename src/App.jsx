@@ -87,7 +87,7 @@ export default function App() {
           style={styles.returnsBanner}
         />
         <div style={styles.innerFrame} className="main-frame">
-        <main style={styles.main}>
+        <main style={styles.main} className="main-content">
           <SearchBar onSelect={handleSearchSelect} />
 
           {/* Heading + body */}
