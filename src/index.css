@@ -93,15 +93,11 @@ input, textarea, select {
 
 @media (min-width: 768px) {
   .main-frame {
-    margin-left: 250px !important;
-    margin-right: 250px !important;
-  }
-
-  /* Header content aligns with 250px content margin */
-  .site-banner,
-  .site-nav {
-    padding-left: 266px !important;
-    padding-right: 266px !important;
+    max-width: 1420px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   /* CTA buttons side by side */
