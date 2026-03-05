@@ -218,11 +218,12 @@ const styles = {
   },
   heroTitle: {
     fontFamily: 'Raleway, sans-serif',
-    fontWeight: 800,
-    fontSize: 21,
-    letterSpacing: 0.5616,
+    fontWeight: 600,
+    fontSize: 25,
+    letterSpacing: 875,
     color: '#000',
-    lineHeight: 'normal',
+    lineHeight: '32.5px',
+    height: 32.5,
   },
   heroBody: {
     fontFamily: 'Raleway, sans-serif',
@@ -292,11 +293,11 @@ const styles = {
   },
   sectionTitle: {
     fontFamily: 'Raleway, sans-serif',
-    fontWeight: 800,
+    fontWeight: 700,
     fontSize: 18,
-    letterSpacing: 0.5616,
-    color: '#000',
-    lineHeight: 'normal',
+    letterSpacing: 1.05,
+    color: '#281d1b',
+    lineHeight: '19.7969px',
   },
   sectionBody: {
     fontFamily: 'Raleway, sans-serif',
