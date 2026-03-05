@@ -71,11 +71,8 @@ export default function AccordionItem({ question, isOpen, onToggle, onChatClick 
             ))}
           </div>
         )}
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}>
-          {open
-            ? <path d="M2 7h10" stroke="#000" strokeWidth="1.5" strokeLinecap="round"/>
-            : <path d="M7 2v10M2 7h10" stroke="#000" strokeWidth="1.5" strokeLinecap="round"/>
-          }
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, transition: 'transform 0.25s ease', transform: open ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+          <path d="M2.5 5.25L7 9.75L11.5 5.25" stroke="#000" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
 
