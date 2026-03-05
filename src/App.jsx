@@ -13,6 +13,7 @@ export default function App() {
   const [formPrefill, setFormPrefill] = useState(null)
   const [formHighlighted, setFormHighlighted] = useState(false)
   const [formFocusSubject, setFormFocusSubject] = useState(0)
+  const [showForm, setShowForm] = useState(false)
   const contactFormRef = useRef(null)
   const faqSectionRef = useRef(null)
   const frameRef = useRef(null)
@@ -67,6 +68,11 @@ export default function App() {
     setTimeout(() => setFormFocusSubject((n) => n + 1), 500)
   }
 
+  function handleChatClick() {
+    setShowForm(true)
+    setTimeout(() => scrollToForm(), 100)
+  }
+
   return (
     <div style={styles.page}>
       <div ref={headerRef}>
@@ -102,7 +108,7 @@ export default function App() {
               </svg>
               MAKE A RETURN
             </button>
-            <button style={styles.btnOutline} className="cta-btn" onClick={scrollToForm}>
+            <button style={styles.btnOutline} className="cta-btn" onClick={handleChatClick}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M14 8c0 3.314-2.686 6-6 6a5.97 5.97 0 0 1-3.071-.844L2 14l.844-2.929A5.97 5.97 0 0 1 2 8c0-3.314 2.686-6 6-6s6 2.686 6 6Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
               </svg>
@@ -145,6 +151,7 @@ export default function App() {
                     onToggle={() => setOpenQuestionId(openQuestionId === q.id ? null : q.id)}
                     onChatClick={() => {
                       setFormPrefill({ subject: q.title })
+                      setShowForm(true)
                       setTimeout(() => scrollToForm(), 100)
                     }}
                   />
@@ -157,7 +164,9 @@ export default function App() {
 
           {/* Contact Form — always visible, copy adapts to selected category */}
           <div ref={contactFormRef}>
-            <ContactForm category={activeCategory} prefill={formPrefill} questionGroups={questionGroups} highlighted={formHighlighted} focusSubject={formFocusSubject} />
+            {showForm && (
+              <ContactForm category={activeCategory} prefill={formPrefill} questionGroups={questionGroups} highlighted={formHighlighted} focusSubject={formFocusSubject} />
+            )}
           </div>
 
           <div style={styles.divider} />
@@ -190,7 +199,7 @@ const styles = {
     background: '#fff',
   },
   main: {
-    flex: 1,
+    flex:1,
     display: 'flex',
     flexDirection: 'column',
     gap: 16,
