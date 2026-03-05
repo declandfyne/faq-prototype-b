@@ -187,14 +187,14 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
   function fieldStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
     const paddingRight = value.trim() !== '' ? 32 : 16
-    const borderColor = hasError ? '#e53e3e' : '#000'
+    const borderColor = hasError ? '#e53e3e' : '#d0d0d0'
     return { ...styles.input, borderColor, paddingRight }
   }
 
   function textareaStyle(name, value = '') {
     const hasError = touched[name] && errors[name]
     const paddingRight = value.trim() !== '' ? 32 : 16
-    const borderColor = hasError ? '#e53e3e' : '#000'
+    const borderColor = hasError ? '#e53e3e' : '#d0d0d0'
     const isPrefill = name === 'question' && questionAgentPrefilled && value === agentPrefillText
     return { ...styles.textarea, borderColor, paddingRight, color: isPrefill ? '#767676' : '#000' }
   }
@@ -246,7 +246,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 style={{
                   ...styles.select,
                   backgroundImage: 'none',
-                  borderColor: touched.subject && errors.subject ? '#e53e3e' : '#000',
+                  borderColor: touched.subject && errors.subject ? '#e53e3e' : '#d0d0d0',
                   paddingRight: form.subject && !errors.subject ? 78 : form.subject ? 54 : 32,
                 }}
               >
@@ -318,7 +318,7 @@ export default function ContactForm({ category, prefill, questionGroups = [], hi
                 onFocus={handleFocus}
                 onBlur={handleBlur}
                 placeholder="Pearson"
-                style={{ ...styles.input, borderColor: '#000' }}
+                style={{ ...styles.input, borderColor: '#d0d0d0' }}
               />
             </div>
           </div>
@@ -652,7 +652,7 @@ const styles = {
     lineHeight: 1.4,
   },
   input: {
-    border: '1px solid #000',
+    border: '1px solid #d0d0d0',
     borderRadius: 4,
     height: 45,
     padding: '0 16px',
@@ -667,7 +667,7 @@ const styles = {
     transition: 'border-color 0.15s',
   },
   select: {
-    border: '1px solid #000',
+    border: '1px solid #d0d0d0',
     borderRadius: 4,
     height: 45,
     padding: '0 16px',
@@ -687,7 +687,7 @@ const styles = {
     cursor: 'pointer',
   },
   textarea: {
-    border: '1px solid #000',
+    border: '1px solid #d0d0d0',
     borderRadius: 4,
     height: 120,
     padding: '14px 16px',

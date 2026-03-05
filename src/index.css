@@ -166,3 +166,10 @@ input, textarea, select {
   margin-top: 12px;
   margin-bottom: 3px;
 }
+
+/* Form field focus — black border when active */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #000 !important;
+}
